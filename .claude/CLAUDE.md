@@ -1,10 +1,13 @@
 # devscenestudio
 
-<!-- devscene:setup-pending -->
-> **Setup is not finished.** The sections below are skeletons, and `/devscene:analyze` was accepted at setup: running it is this session's first action. `/devscene:analyze` is a command of the harness plugin, which `npx devscene init` enabled for this repository in `.claude/settings.json`, so it exists in a session that resolves that plugin. The command removes this block when it has run — or the block can be deleted by hand once these sections are written.
-<!-- /devscene:setup-pending -->
+DevScene Studio (`devscene-studio` in `package.json`) is a desktop app for DevScene runs (`README.md`). It is TypeScript on Electron, with a React renderer that also runs in a browser against fixtures (`npm run dev:browser`, browser mode). Know these before touching a file:
 
-_`/devscene:analyze` writes this paragraph from the repository itself — or replace this line by hand: what this project is, who uses it, and anything an agent must know before it touches a file._
+- **One folder per Electron process, each its own TS project.** `src/shared`, `src/main`, `src/preload` and `src/renderer` each have their own `tsconfig.json`, and `tests/` is another. They are wired by project references in the root `tsconfig.json`, so an import from one process into another fails `tsc -b` (TS6307). Every process may import `src/shared` (`README.md` "Layout"; `tsconfig.json` header comment).
+- **Layer routing**, including which layer owns `src/preload`, is in `.claude/context/conventions.md` `## Layers`.
+- **The architecture decision record is `research/architecture-research/07-recommendation.md`.** Its §3.1 folder tree, §3.2 dependency rules and §3.3 layer map are what the code is built towards. `research/` holds research records, not code.
+- **What a change must pass before it is done**, and the install command, are in `.claude/context/conventions.md` (`## Testing bar`, `**Dependencies**`).
+
+_Provenance: existing mode; read `README.md`, `package.json`, the root and per-process `tsconfig.json` files, `devscene.config.json`, `.npmrc`, and `research/architecture-research/07-recommendation.md` §3.1–§3.3._
 
 ---
 
@@ -12,9 +15,15 @@ _`/devscene:analyze` writes this paragraph from the repository itself — or rep
 
 | Type | Pattern | Example |
 |---|---|---|
-| _(kind of file)_ | _(the name pattern it follows)_ | _(one real file in this repository that follows it)_ |
+| Unit or component test | `<layer path>/**/__tests__/<module>.test.ts` (`.test.tsx` when the test renders JSX); placement: `.claude/context/conventions.md` `## Testing bar` | `src/renderer/studio/__tests__/fixture.test.ts` |
+| React component | PascalCase `.tsx` under `src/renderer` | `src/renderer/ui/StartupError.tsx` |
+| Other TS module | lower-case kebab-case; `.tsx` when it contains JSX, `.ts` otherwise | `src/shared/contract/studio-api.ts` |
+| Process composition root | `main.ts` / `main.tsx` at the process folder's top. The preload's entry is `preload.ts` | `src/main/main.ts` |
+| Per-process TS project | `src/<process>/tsconfig.json`, referenced from the root `tsconfig.json` | `src/shared/tsconfig.json` |
+| Root tool config | `<tool>.config.ts` at the repository root (type-checked by `tsconfig.tools.json`) | `vite.config.ts` |
+| Build or release script | `scripts/<kebab-name>.mjs` | `scripts/build-main.mjs` |
 
-_`/devscene:analyze` fills this table from the repository's real file names — or add the rows by hand, one per kind of file this project has a naming rule for. Until it is filled, an implementer follows whatever the files around it already do, which is slower and less consistent than one row here._
+_Provenance: existing mode; read the file names under `src/`, `tests/` and `scripts/`, the root config files, `tsconfig.tools.json` `include`, `vitest.config.ts` `include`, and `eslint.config.js`._
 
 ---
 
@@ -25,6 +34,10 @@ This file is auto-loaded into every agent, which is why it deliberately holds al
 | When working on… | Read |
 |---|---|
 | **Any implementation, review or planning** — the rules that hold in every layer, and the `general` layer's own rules | [`context/conventions.md`](context/conventions.md) |
+| The `shared` layer — `src/shared` | [`context/shared.md`](context/shared.md) |
+| The `main` layer — `src/main` | [`context/main.md`](context/main.md) |
+| The `renderer` layer — `src/renderer` | [`context/renderer.md`](context/renderer.md) |
+| The `tests` layer — `tests` | [`context/tests.md`](context/tests.md) |
 | **Planning or reviewing at branch level** — the lessons ledger: one-line rules distilled from defects that got past every automated gate and were caught by a human | [`../devscene/lessons.md`](../devscene/lessons.md) |
 
 > **Checkout root — derive it, never assume it.** Take the root of the checkout **you are running in** from a **bare** `git rev-parse --show-toplevel` (a read-only command an unattended run can allow-list as a literal), then build every literal path from that result — this run's artifacts under `<root>/devscene/`, the lessons ledger at `<root>/devscene/lessons.md`. This binds **every** repo-relative path you are given and every file you write, not only the ledger. Do not hardcode an absolute path, do not wrap the substitution inside another shell command, and do not stash it in a shell variable — separate tool calls do not share shell state, and a command carrying a substitution is not reliably auto-allowed in an unattended run. In a second working copy the original checkout is a *different branch*: reading it returns that branch's file, and writing to it puts this run's artifact on the wrong branch. One exception, and it is not one you resolve: an **argument** path handed to a wrapper script is **relative to that wrapper's own base and never prefixed with a checkout root** — which base that is, is the wrapper's to state (its `--repo`, or the directory it `cd`s to); take it from the wrapper's own documented usage rather than assuming the repo top. The wrapper's own invocation path is rooted like everything else. The links in the table above are document pointers; resolve the live path this way at read and write time.
