@@ -16,9 +16,34 @@
     "preset": "flat",
     "signal": "flat:fallback",
     "evidence": "no signal matched",
-    "commandFamily": "npm"
+    "commandFamily": "npm",
+    "review": {
+      "verdict": "applied",
+      "rationale": "Read tsconfig.json project references, the per-process src/*/tsconfig.json lib/types boundaries, tests/tsconfig.json and eslint.config.js; applied shared, main, renderer, tests + general catch-all (07 §3.3), src/preload left under general as a single entry file",
+      "at": "2026-11-27"
+    }
   },
   "layers": [
+    {
+      "name": "shared",
+      "path": "src/shared",
+      "conventions": ".claude/context/shared.md"
+    },
+    {
+      "name": "main",
+      "path": "src/main",
+      "conventions": ".claude/context/main.md"
+    },
+    {
+      "name": "renderer",
+      "path": "src/renderer",
+      "conventions": ".claude/context/renderer.md"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "conventions": ".claude/context/tests.md"
+    },
     {
       "name": "general",
       "path": ".",
