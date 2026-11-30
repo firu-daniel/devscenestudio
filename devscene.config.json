@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "projectName": "devscenestudio",
+  "defaultBranch": "dev",
+  "protectedBranches": [
+    "main",
+    "dev",
+    "publish"
+  ],
+  "stateDir": "devscene/",
+  "appDir": ".",
+  "scriptsDir": "devscene-scripts",
+  "githooksDir": "githooks",
+  "agentModel": "opus",
+  "pushEnvPath": ".claude/push-notify.env",
+  "detection": {
+    "preset": "flat",
+    "signal": "flat:fallback",
+    "evidence": "no signal matched",
+    "commandFamily": "npm",
+    "review": {
+      "verdict": "applied",
+      "rationale": "Read tsconfig.json project references, the per-process src/*/tsconfig.json lib/types boundaries, tests/tsconfig.json and eslint.config.js; applied shared, main, renderer, tests + general catch-all (07 §3.3), src/preload left under general as a single entry file",
+      "at": "2026-11-27"
+    }
+  },
+  "layers": [
+    {
+      "name": "shared",
+      "path": "src/shared",
+      "conventions": ".claude/context/shared.md"
+    },
+    {
+      "name": "main",
+      "path": "src/main",
+      "conventions": ".claude/context/main.md"
+    },
+    {
+      "name": "renderer",
+      "path": "src/renderer",
+      "conventions": ".claude/context/renderer.md"
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "conventions": ".claude/context/tests.md"
+    },
+    {
+      "name": "general",
+      "path": ".",
+      "conventions": ".claude/context/conventions.md"
+    }
+  ],
+  "commands": {
+    "typecheck": "bash devscene-scripts/typecheck.sh",
+    "test": "bash devscene-scripts/test.sh",
+    "build": "npm run build",
+    "devServer": "bash devscene-scripts/start-dev-server.sh",
+    "depInstall": "npm ci --ignore-scripts"
+  },
+  "phases": {
+    "qa": false,
+    "docs": true,
+    "parity": false
+  },
+  "docs": {
+    "root": "docs"
+  },
+  "forge": "github",
+  "execution": {
+    "target": "github-actions"
+  }
+}

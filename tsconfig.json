@@ -1,0 +1,14 @@
+// Solution file: builds nothing itself. `tsc -b` checks each project below, and the
+// project references make an import across Electron processes a compile error (TS6307).
+// Layout and flags: research/architecture-research/06-testing-and-tooling.md §3.
+{
+  "files": [],
+  "references": [
+    { "path": "./src/shared" },
+    { "path": "./src/main" },
+    { "path": "./src/preload" },
+    { "path": "./src/renderer" },
+    { "path": "./tests" },
+    { "path": "./tsconfig.tools.json" }
+  ]
+}
