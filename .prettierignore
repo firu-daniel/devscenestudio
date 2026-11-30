@@ -1,0 +1,20 @@
+# Generated or vendored
+dist/
+release/
+.tsbuild/
+coverage/
+test-results/
+playwright-report/
+package-lock.json
+
+# Research and doc prose: hand-formatted wide tables; Prettier would pad every row.
+research/
+docs/
+
+# DevScene harness: generated and rewritten by `devscene init`/`config set`; not ours to format
+.claude/
+devscene/
+devscene-scripts/
+devscene.config.json
+githooks/
+.github/workflows/devscene-*.yml

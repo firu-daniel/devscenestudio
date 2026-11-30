@@ -19,7 +19,7 @@ The Issue's "Decisions taken" are treated as discussion points, not constraints.
 - **Security bar for v1 (§6):** a sanitiser pipeline with Trusted Types and a strict CSP, intent-only IPC, one argv builder, an OS-native confirmation modal for every start, answer and resume, a repo-trust gate, display-time secret masking, signed updates with key custody, and three CI security suites (for the desktop shell: an XSS corpus, an argv fuzz and a hostile-repo fixture). Estimated at about 5.5 O-d for Electron (6.0 for Tauri) (08 §4.2). **Harness findings H1 and H1′ (08 §5.2) block the answer and resume features** until they are fixed, or until 08 Risk 1's runtime measurement shows every write refused (they then drop to Info).
 - **Anthropic terms: the design is within them** (09). The rule is "spawn the user's own unmodified `claude`; never touch credentials, never bundle Claude Code, never put Claude or Anthropic in a product name." Three narrow questions remain (09 "Open questions"). In each, the worst case is a change of credential type or plan, not a ban. Send the drafted email (09 "Draft email to Anthropic").
 - **Money:** about US$99/yr if the app is open source (Apple Developer Program, with free Windows signing via SignPath and free public CI). About US$220–600/yr otherwise (up to ≈ 900 with Sentry Team), because a closed app needs Artifact Signing (≈ 120, if eligible) or an OV certificate (≈ 300–500) (§7). **Owner time:** about 7–8 O-d for the spike, then about 32.5 O-d for v1 on Electron (23–42 at ±30%), including security. About 4 O-d of the spike carries into v1 [inferred], so spike plus v1 is ≈ 36 O-d (§7). Harness-side contract work comes on top and is sized in the harness repo.
-- **Owner decisions needed now (§4):**
+- **Owner decisions needed now (§4):** *answered on 2026-11-24, see §4.0; the list below is kept as originally written.*
   - the framework (D1: Electron, which commits you to its 14-day security-release cadence; Tauri only if you cannot commit to that);
   - the open-source licence;
   - the Windows signing route (which depends on your country and legal entity);
@@ -218,6 +218,27 @@ TypeScript is the strongest single bet. Rust is the best second language for gro
 
 ### 4. Decisions the owner must make
 
+#### 4.0 Owner's decisions (2026-11-24)
+
+The owner answered the table below on 2026-11-24. Like the rest of Issue #1, these are working decisions: new evidence can reopen any of them. The table after this subsection is kept as originally written, with the options and the reasoning.
+
+| # | Decision | Notes |
+|---|---|---|
+| D1 | **Electron**, TS web UI and TS main process | Commits the project to shipping each Electron security release within 14 days. The spike (§5) still validates it against the flip conditions. |
+| D2 | **Apache-2.0, public repo** on the owner's personal GitHub account | The repo went public on 2026-11-24, with `LICENSE` and `NOTICE` at the root. A licence that stops others selling Studio itself, such as PolyForm Shield or FSL, was considered and rejected: it isn't OSI open source and would lose free SignPath signing and the Sentry open-source sponsorship. |
+| D3 | **SignPath Foundation** (follows from D2) | SignPath signs only projects that are already released and have verifiable reputation, so the first Windows release ships unsigned and the application follows it ([`11-day0-signing.md`](11-day0-signing.md) §3). |
+| D4 | **Deferred.** No new Apple Developer account for now | v1 work goes ahead without one. Private pre-release macOS builds may be signed with Developer ID and notarized under an existing organisation account the owner holds, signed on the owner's machine and never in this repo's CI. TestFlight isn't used, because it needs a sandboxed Mac App Store build. Before the first public release, move to the publishing identity (a personal individual account), starting enrolment a few weeks ahead. Installs signed by the interim account need one manual reinstall. |
+| D5 | **Yes, most likely** | Harness H1/H1′ are fixed in parallel and must land, or the 08 Risk 1 measurement must show every write refused, before answer/resume ships. |
+| D6 | **Yes, option (a)** | The read side plus `runs pause`, `runs drop` and a global-stop verb in the harness phase Studio v1 depends on. |
+| D7 | **Desktop shell only in v1** | |
+| D8 | **AppImage + deb**, with the detached-signature update hook | |
+| D9 | **Leaning:** each person's own subscription for local runs, on any plan including a Team seat. A repo's subscription token for remote runs only when its owner alone starts them, which the harness enforces with `DEVSCENE_RUN_ACTORS`. A Console API key or workload identity federation only when several people start remote runs. | This follows DevScene's `docs/team-accounts-research.md` (Summary, Option C, §6) and narrows this file's "API key for team repos". It is final once Anthropic has answered the 09 email. |
+| D10 | **No tray or OS notifications in v1** | |
+| D11 | **React** | Chosen on the owner's React experience. Both options were viable and no comparison was researched. |
+
+**Repo setup:** the `dev` and `main` branch model and the `dev-protection` and `main-protection` rulesets are copied from the DevScene repo. `main` is the default branch. The publish flow, which regenerates `main` from `dev` without the harness adoption files, comes after the harness is installed (Issue #1 items 2–3).
+
+
 | # | Question | Options and consequences | Recommendation |
 |---|---|---|---|
 | D1 | **Framework?** Decided now on the evidence, with security first (§1.2); the spike validates it. | **(a) Electron:** security equal to Tauri if you ship each security release within 14 days and a major at least every 24 weeks (≈ 1.6 O-d/yr) and add a Linux update-signature hook; consistent Linux rendering; widest updater coverage; largest agent corpus and CDP QA; no pending migration; best DX; ≈ 2 O-d less v1 effort. **(b) Tauri 2, app-side layer in Rust commands:** a modest structural security edge (mandatory signed updater, ACL, OS-patched webviews on macOS/Windows), smaller download; but Linux webview patching depends on the distro, WebKitGTK rendering risk, slower DX (cold Rust builds 3–8 min), a likely 2027 v3 migration, and agents need a version-pinning note. **(c) Tauri 2, app-side layer from JS via plugins:** the shell/fs plugin scopes widen the IPC surface (08 T2). Career value: equal (03 §6); not a factor. | **(a) Electron.** Commit to its release cadence now. Switch to (b) if a §1.2 flip condition fires. Avoid (c). |
@@ -262,7 +283,7 @@ If the NVIDIA machine is missing, Day 3 runs in VMs or on Intel/AMD graphics, an
 
 | Day | Work | Measure or test (pass threshold) | Source |
 |---|---|---|---|
-| 0 (admin, in parallel, ≈ 0.5 O-d) | Apple Developer enrolment; Windows signing route (D3); notarize a hello-world Electron `.app` | Notarization accepted, with no `statusCode 7000` | 04 §6 |
+| 0 (admin, in parallel, ≈ 0.5 O-d; steps and checks in [`11-day0-signing.md`](11-day0-signing.md), which moves the Windows signing application to after the first release) | Apple Developer enrolment; Windows signing route (D3); notarize a hello-world Electron `.app` | Notarization accepted, with no `statusCode 7000` | 04 §6 |
 | 1 (1.5 days) | Web UI and browser mode; Playwright QA on it; seed the XSS corpus; pick the UI library (D11) | `web-playwright` drives every screen; the corpus gives 0 dialogs, 0 off-origin requests and 0 CSP violations | 03 §2, 08 §4.3 #1 |
 | 2 (1.5 days) | Electron main process and shell on macOS; native modal; fuses; packaging and updater | Fuses read back with `@electron/fuses read`; no debug port in the release config; installer size recorded (flip condition 3); RSS after 10 min idle; time to a populated board (≤ 1.5 s with live `gh`); CPU over 10 min with the window hidden (≈ 0%); a signed update round trip on macOS | 02 Risks, 03 Risks, 08 §4.3 #6, Risk 6 |
 | 3 | Linux matrix: AppImage + deb; log tail at 1–2k lines/s; updater | No blank window or crash on first launch; smooth scrolling on Wayland (+ NVIDIA); AppImage runs on a clean 24.04 **without libfuse2**; an AppImage and a deb update succeed, and a tampered update is **refused by the signature hook** (flip condition 2); a quick Orca check | 02 §6, 04 §5, §8, 08 §3.6 |
