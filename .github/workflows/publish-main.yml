@@ -1,0 +1,42 @@
+# Stage a publication of main from dev on every push to dev — so each pull request merged into dev
+# becomes one commit staged on the `publish` branch, for a pull request a human merges onto main.
+# What a publication is, why it does not push to main, and the guard that refuses one, are in
+# scripts/publish-main.sh. This file exists only on dev: the script removes it from what it
+# publishes, and a push event runs the workflow file as it stands in the pushed commit.
+name: Publish main
+
+on:
+  push:
+    branches: [dev]
+
+# contents: write reaches the `publish` branch and nothing more — main takes no push from here,
+# by ruleset, whose only bypass actor is the admin role. pull-requests: write is for opening the publication pull
+# request, which succeeds only if "Allow GitHub Actions to create and approve pull requests" is on;
+# it is off here, so the script prints the link instead and the job still passes.
+permissions:
+  contents: write
+  pull-requests: write
+
+# One publication at a time, in push order: each is built on main's tip as it stands, so a second
+# run while a publication is still unmerged would stage a commit on the same parent.
+concurrency:
+  group: publish-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned to a full commit sha, not the `v5` tag: a tag is mutable, and this job holds a
+      # token that can write to the `publish` branch. fbc6f39 is what v5 and v5.1.0 both
+      # named when this was pinned; bump it deliberately, never by moving a tag.
+      # The persisted credential stays: scripts/publish-main.sh pushes the `publish` branch through
+      # it, and the token it persists can write `publish` only.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: dev
+          fetch-depth: 0 # zizmor: ignore[artipacked]
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/publish-main.sh
