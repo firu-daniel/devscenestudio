@@ -1,0 +1,16 @@
+## The plan writer reported an undescribed layer: `src/preload/` has no layer row of its own
+- **category:** tooling-gap
+- **evidence:** The `task-plan-writer` return carried a `## Corpus staleness` section with one entry of type `undescribed-layer`. It named `src/preload/`, which holds `preload.ts`, the sandboxed `contextBridge` entry that Task 3 edited. Only the catch-all `general` row (`path: "."`, `.claude/context/conventions.md`) covers it. The writer noted the placement is deliberate per `.claude/context/conventions.md` → `## The general layer` and 07 §3.3's recorded `layer-drift` warning.
+- **cost this run:** none to this branch. It owes the supervised remedy, in the writer's own spelling, if a preload row is ever wanted: run `/devscene:analyze` in a session in this repository, answering `skip` for every already-filled document (never `--yes`), then apply the profile with `npx devscene config set layers`.
+
+## Prettier and direct ESLint runs were refused for implementers and the branch reviewer
+- **category:** tooling-gap
+- **evidence:** Three sub-agent returns reported a formatting or lint command refused by the permission layer. The Task 1 `layer-implementer` (row `A`) said: "Prettier and a direct ESLint run were blocked by the session's permission mode". The code-review Finding 1 `layer-implementer` (row `C`) said: "My `npx prettier --check` on the file was refused by the permission layer". The Phase B `branch-reviewer` said: "the Prettier check was refused by the sandbox". The configured `commands.typecheck` (`bash devscene-scripts/typecheck.sh`), which implementers report runs `tsc -b && eslint . --max-warnings 0`, ran and passed, as did Phase G round 1 (`pass`).
+- **cost this run:** No agent in the run checked formatting on the changed files. Task 1's implementer hand-formatted to Prettier's default 80 columns. Finding 1's implementer reported a comment line of about 106 characters that it could not check.
+- **hypothesis:** Neither configured gate runs a Prettier check, so formatting stays unverified until a human or CI runs it.
+
+## Untracked paths outside the state dir appear in the run checkout's working tree
+- **category:** tooling-gap
+- **evidence:** At Phase D, `git status --short` lists 22 untracked paths, none under `devscene/` except `devscene/.mcp.json`: `.bash_profile`, `.bashrc`, `.claude/agents`, `.claude/commands`, `.claude/hooks`, `.claude/launch.json`, `.claude/loop.md`, `.claude/output-styles`, `.claude/routines`, `.claude/scheduled_tasks.json`, `.claude/skills`, `.claude/workflows`, `.gitconfig`, `.gitmodules`, `.idea`, `.mcp.json`, `.profile`, `.ripgreprc`, `.vscode`, `.zprofile`, `.zshrc`, `devscene/.mcp.json`. The `committer` returns for Task 1, Task 2, Task 3 and code-review Finding 1 each reported them as untracked and left them unstaged. The set matches the session sandbox's write-deny list for this checkout.
+- **cost this run:** The clean-tree invariant tolerates only untracked `devscene/…` artifacts, so the tree is not clean at "branch ready for review". Each committer spent a step judging these paths and noting them.
+- **hypothesis:** These are sandbox mount-point placeholders the command sandbox creates in the checkout.
