@@ -75,4 +75,4 @@ Each entry resolves 1:1 to `devscene/task_plans/live_push_contract_studio_live_t
 
 1. [x] **Task 1** — Declare the live push contract: `studio-live.ts`, its `as const` enumerations under `domain/enums/live/`, and the four `StudioApi` members _(layer: shared)_ _(points: 15)_
 2. [x] **Task 2** — Implement the four new `StudioApi` members in the browser-mode fixture as subscribe-to-nothing stubs, and update the renderer's `StudioApi` test fakes _(layer: renderer)_ _(points: 15)_
-3. [ ] **Task 3** — Keep the preload satisfying `StudioApi` with no-op `on*` subscriptions and a no-op `setVisible` _(layer: general)_ _(points: 8)_
+3. [x] **Task 3** — Keep the preload satisfying `StudioApi` with no-op `on*` subscriptions and a no-op `setVisible` _(layer: general)_ _(points: 8)_
