@@ -18,6 +18,10 @@ _The entry below is a worked example, not a lesson from this project — delete 
 
 - **A unit in the outermost layer never reaches the innermost one directly: it calls through the layer between, so the logic has one place to live and one place to be tested.** _(taught by: feat/recent_searches_panel, feat/search_result_pagination)_ — codified in the layering conventions document §Call flow
 
+## Code shape
+
+- **Declare each enumeration as an erasable `as const` object with a same-named union type, in its own kebab-case file under `src/shared/domain/enums/<feature>/`, never inline in a model file.** _(taught by: shared_domain_basics_run_issue_phases_columnof)_
+
 _[Add headings of your own as themes emerge — one per recurring theme — and file each new lesson under the heading it belongs to.]_
 
 _Written by `devscene init`, and yours from there on: a re-run never touches a ledger that already exists._
