@@ -1,11 +1,7 @@
 import { describe, expect, it } from "vitest";
-import {
-  BOARD_COLUMNS,
-  RUN_PHASES,
-  columnOf,
-  type BoardColumn,
-  type RunPhase,
-} from "../run";
+import { BoardColumn } from "../enums/runs/board-columns";
+import { RunPhase } from "../enums/runs/run-phases";
+import { columnOf } from "../run";
 
 // 05-harness-integration.md "Status → board column", spelled out literally.
 const EXPECTED: Record<RunPhase, BoardColumn> = {
@@ -22,21 +18,27 @@ const EXPECTED: Record<RunPhase, BoardColumn> = {
 
 describe("columnOf", () => {
   it("lists each phase once", () => {
-    expect(new Set(RUN_PHASES).size).toBe(RUN_PHASES.length);
+    expect(new Set(Object.values(RunPhase)).size).toBe(
+      Object.values(RunPhase).length,
+    );
   });
 
   it("has an expected column for exactly the declared phases", () => {
-    expect(Object.keys(EXPECTED).sort()).toEqual([...RUN_PHASES].sort());
+    expect(Object.keys(EXPECTED).sort()).toEqual(
+      [...Object.values(RunPhase)].sort(),
+    );
   });
 
-  it.each(RUN_PHASES)("places %s in its board column", (phase) => {
+  it.each(Object.values(RunPhase))("places %s in its board column", (phase) => {
     const column = columnOf({ phase });
     expect(column).toBe(EXPECTED[phase]);
-    expect(BOARD_COLUMNS).toContain(column);
+    expect(Object.values(BoardColumn)).toContain(column);
   });
 
   it("reaches every board column", () => {
-    const reached = new Set(RUN_PHASES.map((phase) => columnOf({ phase })));
-    expect([...reached].sort()).toEqual([...BOARD_COLUMNS].sort());
+    const reached = new Set(
+      Object.values(RunPhase).map((phase) => columnOf({ phase })),
+    );
+    expect([...reached].sort()).toEqual([...Object.values(BoardColumn)].sort());
   });
 });

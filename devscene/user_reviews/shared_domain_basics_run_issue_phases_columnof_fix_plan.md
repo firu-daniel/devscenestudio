@@ -17,7 +17,7 @@
 
 Each entry points to a self-contained `devscene/user_reviews/shared_domain_basics_run_issue_phases_columnof_fix_plan/finding_<K>.md` file through its `**Finding K**` reference. Entries are sorted from lowest blast radius first to wider refactors last.
 
-1. [ ] **Finding 1** — Move `RUN_PHASES`/`RunPhase` and `BOARD_COLUMNS`/`BoardColumn` out of `run.ts` into erasable `as const` enum objects in `src/shared/domain/enums/runs/run-phases.ts` and `board-columns.ts`, then update `columnOf` and `run.test.ts`. _(layer: shared)_
+1. [x] **Finding 1** — Move `RUN_PHASES`/`RunPhase` and `BOARD_COLUMNS`/`BoardColumn` out of `run.ts` into erasable `as const` enum objects in `src/shared/domain/enums/runs/run-phases.ts` and `board-columns.ts`, then update `columnOf` and `run.test.ts`. _(layer: shared)_
 
 ---
 

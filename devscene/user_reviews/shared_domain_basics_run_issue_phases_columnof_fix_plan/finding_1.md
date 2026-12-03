@@ -63,3 +63,7 @@ An `enum` declaration fails `tsc -b`. The fix therefore uses the erasable enum i
   - Replace `RUN_PHASES` with `Object.values(RunPhase)` and `BOARD_COLUMNS` with `Object.values(BoardColumn)`. The four existing assertions stay as they are, including the literal `EXPECTED: Record<RunPhase, BoardColumn>` map spelled with string values.
 
 - [ ] Confirm nothing else still imports the removed names: `grep -rn "RUN_PHASES\|BOARD_COLUMNS" src tests` returns nothing.
+
+**Deviations from plan:**
+- The test inlines `Object.values(RunPhase)` / `Object.values(BoardColumn)` at each use rather than binding them to local `RUN_PHASES` / `BOARD_COLUMNS` constants, so the step-5 grep returns nothing (confirmed: no output).
+- Evidence downgrade: Prettier formatting of the four touched files was not executed — `npx prettier --check …` was refused by the tool layer ("don't ask mode"). The long test lines were wrapped by hand to Prettier's default 80-column style; the claim rests on reading, and the Run gates phase's `npm run format` verifies it.
