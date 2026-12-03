@@ -16,6 +16,10 @@ describe("createIpcStudio", () => {
   it("returns the preload's window.studio", () => {
     const studio: StudioApi = {
       versions: { electron: "e", chrome: "c", node: "n" },
+      onRunsUpdated: () => () => {},
+      onIssuesUpdated: () => () => {},
+      onLogLines: () => () => {},
+      setVisible: () => {},
     };
     setPreload(studio);
     expect(createIpcStudio()).toBe(studio);

@@ -3,6 +3,10 @@ import type { StudioApi } from "../../../shared/contract/studio-api";
 
 const fake = (electron: string): StudioApi => ({
   versions: { electron, chrome: "c", node: "n" },
+  onRunsUpdated: () => () => {},
+  onIssuesUpdated: () => () => {},
+  onLogLines: () => () => {},
+  setVisible: () => {},
 });
 
 // A fresh module per test: the installed adapter is module state.
