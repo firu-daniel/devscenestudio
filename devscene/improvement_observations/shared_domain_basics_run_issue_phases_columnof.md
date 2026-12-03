@@ -13,3 +13,15 @@
 - **category:** tooling-gap
 - **evidence:** the Phase B `branch-reviewer` return stated that its attempt to run `tsc -b`, ESLint and the Prettier check was denied by the permission mode, so the review was produced without gate results and left them to Phase G.
 - **cost this run:** the end-of-branch review carried no gate evidence; Prettier formatting was not checked by any step of the run (the Task 1 implementer also reported `npm run format` not run, as it is outside the configured typecheck).
+
+# User-review fix round 1 — move run phases / board columns into enum files under `src/shared/domain/enums/runs/`
+
+## Implementer's Prettier check refused by the tool layer
+- **category:** tooling-gap
+- **evidence:** the Phase A `layer-implementer` for Finding 1 (commit d399d29) reported that the tool layer refused `npx prettier --check` on its four touched files. It formatted the long lines by hand and recorded an evidence downgrade. The Run gates wrapper for `review_1_round_1` printed `pass`, which covers the configured `commands.typecheck` and `commands.test` strings.
+- **cost this run:** the formatting of the touched files was not checked by any tool during the unit.
+
+## Untracked sandbox-created files and the Vitest EROFS error recur in round 1
+- **category:** silent-failure
+- **evidence:** the Finding 1 `committer` return (commit d399d29) listed untracked `.bashrc`, `.profile`, `.gitconfig`, `.mcp.json`, `devscene/.mcp.json` and `.claude/*` paths in `git status --short`, which it left unstaged. The Finding 1 `layer-implementer` reported Vitest's `EROFS` error again when it ran `bash devscene-scripts/test.sh src/shared/domain/__tests__/run.test.ts` (12 of 12 passed).
+- **cost this run:** the working tree was again not clean at "branch ready for review"; each agent had to judge the noise as benign.
