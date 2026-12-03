@@ -6,7 +6,8 @@ on:
   pull_request:
     # ready_for_review too: a harness run opens its PR as a draft and marks it
     # ready with DEVSCENE_GIT_TOKEN, the one event that runs CI on its final
-    # code without an approval click.
+    # code without an approval click. A draft PR runs no job (the `if:` below):
+    # CI runs once the PR is ready, then on every push while it stays ready.
     types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [dev, main]
@@ -21,6 +22,7 @@ concurrency:
 
 jobs:
   checks:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
