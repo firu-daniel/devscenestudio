@@ -12,8 +12,9 @@ import type {
 // (src/renderer/studio/fixture.ts).
 export interface StudioApi {
   readonly versions: RuntimeVersions;
-  // Each delivers `snapshot` on subscribe, then one-entity events (07 §3.5), and returns the
-  // closure that ends the subscription (07 §3.4, "Observer as `subscribe → unsubscribe`").
+  // onRunsUpdated / onIssuesUpdated deliver `snapshot` on subscribe, then one-entity events
+  // (07 §3.5); onLogLines delivers `log:lines` batches, the ring's backfill first (07 §2 row 6).
+  // Each returns the closure that ends the subscription (07 §3.4, "Observer as `subscribe → unsubscribe`").
   readonly onRunsUpdated: (
     repo: RepoId,
     cb: (event: RunsEvent) => void,
