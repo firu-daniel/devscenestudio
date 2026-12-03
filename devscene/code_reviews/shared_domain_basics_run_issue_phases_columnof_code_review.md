@@ -23,7 +23,7 @@ One Nice to Have finding remains.
 
 ## Phase 2 Readiness — Ordered Fix List
 
-1. [ ] **Finding 1** — Give the research folder for the "02 §2" and "03 §7" citations in the `run.ts` header comment _(layer: shared)_
+1. [x] **Finding 1** — Give the research folder for the "02 §2" and "03 §7" citations in the `run.ts` header comment _(layer: shared)_
 
 ---
 
