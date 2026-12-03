@@ -58,3 +58,7 @@ All four are `readonly` properties, and `Unsubscribe` is `() => void`. `RepoId` 
   All four pass.
 - `bash devscene-scripts/typecheck.sh`, whole tree. No error names a file under `src/renderer`. Any remaining error names only `src/preload/preload.ts` (Task 3's), which is the accepted red, recorded as an evidence downgrade.
 - `grep -n "cb(\|snapshot\|upsert" src/renderer/studio/fixture.ts` finds no callback call and no event literal: the fixture emits nothing.
+
+**Deviations from plan:**
+
+- Evidence downgrade, whole-tree type check. `bash devscene-scripts/typecheck.sh` ran as written and ended `FAIL: typecheck (exit 2)`. Its one failing check is `tsc -b`: `src/preload/preload.ts(11,3): error TS1360` (`studioApi` missing `onRunsUpdated, onIssuesUpdated, onLogLines, setVisible` against `StudioApi`). That file is outside this unit's change and outside `src/renderer`. It is Task 3's preload, the accepted red this plan names. No error names a file under `src/renderer`. Because the wrapper runs `tsc -b && eslint .`, ESLint did not run, so this unit's lint status rests on nothing. The Run gates phase's whole-tree `bash devscene-scripts/typecheck.sh` run verifies both.
