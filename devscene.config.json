@@ -60,7 +60,7 @@
   },
   "phases": {
     "qa": false,
-    "docs": true,
+    "docs": false,
     "parity": false
   },
   "docs": {
