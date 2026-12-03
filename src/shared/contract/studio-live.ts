@@ -1,6 +1,7 @@
 // Push messages main sends the renderer's live mirror (research/architecture-research/03-reactive-data-flow.md §8).
 // `snapshot` replaces the whole mirror; `upsert`/`remove` replace one entity (07 §3.5).
-// One message type per topic channel, not an event bus (07 §2 row 16).
+// One message type per topic channel (03 TL;DR: `runs:updated`, `issues:updated`, `log:lines`),
+// not an event bus (07 §1 row 6).
 // Payloads are the domain `Run`/`Issue`; there is no `RunView` (see src/shared/domain/run.ts header).
 import type { ConnectionState } from "../domain/enums/live/connection-states";
 import type { LiveEventKind } from "../domain/enums/live/live-event-kinds";

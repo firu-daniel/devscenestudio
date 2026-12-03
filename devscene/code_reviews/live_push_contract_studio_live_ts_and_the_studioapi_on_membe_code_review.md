@@ -41,7 +41,7 @@ Two Should Fix findings remain. Both are comment-only changes in the `shared` la
 ## Phase 2 Readiness — Ordered Fix List
 
 1. [x] **Finding 1** — Say in the `StudioApi` comment that `onLogLines` delivers `log:lines` batches, not a `snapshot` _(layer: shared)_
-2. [ ] **Finding 2** — Cite 07 §1 row 6 and 03's TL;DR, not 07 §2 row 16, in the `studio-live.ts` header _(layer: shared)_
+2. [x] **Finding 2** — Cite 07 §1 row 6 and 03's TL;DR, not 07 §2 row 16, in the `studio-live.ts` header _(layer: shared)_
 
 ---
 
