@@ -18,4 +18,4 @@ This branch adds the pure domain types that the board, the detail screen and the
 
 Each entry resolves 1:1 to `devscene/task_plans/shared_domain_basics_run_issue_phases_columnof/task_<K>_plan.md`. Ordered bottom-up by ship sequence, with the catch-all layer last.
 
-1. [ ] **Task 1** — Add `RepoId`, `Issue`, `Run`, `RunPhase` and `columnOf` to `src/shared/domain/` with a `columnOf` unit test _(layer: shared)_ _(points: 15)_
+1. [x] **Task 1** — Add `RepoId`, `Issue`, `Run`, `RunPhase` and `columnOf` to `src/shared/domain/` with a `columnOf` unit test _(layer: shared)_ _(points: 15)_
