@@ -11,7 +11,7 @@ Source: devscene/task_prompts/shared_domain_basics_run_issue_phases_columnof_tas
   - screened: devscene/task_prompts/shared_domain_basics_run_issue_phases_columnof_task_prompt.md sha256=021e3546cdea7240ef308e1c4fea89cc67189dbdfecf7600c86cd332f77d09cd
 - [x] P1. Task plan converged (business_parity + architecture + task-plan-reviewer all PASS)
 - [-] P2. UI-test plan converged (ui-tests-plan-reviewer PASS) — or no_ui
-- [ ] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
+- [x] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
 
 ## Implementation
 - [ ] A.      Tasks implemented (story-index readiness all [x])
