@@ -67,6 +67,14 @@ const CREATE_POLICY = {
   message:
     "Trusted Types policies are created only in src/renderer/markdown/policy.ts.",
 };
+// Only studio/ipc.ts reads the preload's object (07 §3.2; src/renderer/global.d.ts).
+const STUDIO_GLOBAL_MESSAGE =
+  "Reach StudioApi through getStudio(); only src/renderer/studio/ipc.ts reads window.studio.";
+const STUDIO_GLOBAL = ["window", "self", "globalThis"].map((object) => ({
+  object,
+  property: "studio",
+  message: STUDIO_GLOBAL_MESSAGE,
+}));
 
 export default defineConfig([
   {
@@ -173,7 +181,12 @@ export default defineConfig([
     extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     rules: {
       "no-restricted-imports": rendererImports(renderer.fixtures),
-      "no-restricted-properties": ["error", ...HTML_SINKS, CREATE_POLICY],
+      "no-restricted-properties": [
+        "error",
+        ...HTML_SINKS,
+        CREATE_POLICY,
+        ...STUDIO_GLOBAL,
+      ],
       "no-restricted-syntax": [
         "error",
         {
@@ -212,7 +225,16 @@ export default defineConfig([
   },
   {
     files: ["src/renderer/markdown/policy.ts"],
-    rules: { "no-restricted-properties": ["error", ...HTML_SINKS] },
+    rules: {
+      "no-restricted-properties": ["error", ...HTML_SINKS, ...STUDIO_GLOBAL],
+    },
+  },
+  // The one window.studio reader.
+  {
+    files: ["src/renderer/studio/ipc.ts"],
+    rules: {
+      "no-restricted-properties": ["error", ...HTML_SINKS, CREATE_POLICY],
+    },
   },
   // Tests render components and export nothing: Fast Refresh rules don't apply.
   {

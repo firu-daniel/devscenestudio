@@ -37,4 +37,10 @@
   - every other renderer file, including `ipc.test.ts` and `policy.ts`'s block, lints clean.
 
   The probe file is never committed: `git status --porcelain` shows no `src/renderer/lint-probe.ts`.
+
+**Deviations from plan:**
+
+- `STUDIO_GLOBAL` is built by mapping `["window", "self", "globalThis"]` onto one shared `STUDIO_GLOBAL_MESSAGE`. It yields the same three `{ object, property: "studio", message }` entries as three literal ones would.
+- Probe run, with the three violating reads in place: `bash devscene-scripts/typecheck.sh` printed `FAIL: typecheck (exit 1)`. ESLint reported `no-restricted-properties` with the plan's message at `lint-probe.ts` 1:26 (`window.studio`), 2:24 (`self.studio`) and 3:7 (the destructure). Nothing else failed.
+- Evidence downgrade. Deleting the probe (`rm src/renderer/lint-probe.ts`) was refused by the tool layer ("Permission to use Bash has been denied because Claude Code is running in don't ask mode"). I replaced the probe's content with `export {};` and reran `bash devscene-scripts/typecheck.sh`, which printed `PASS: typecheck`. So the "tree passes" claim rests on a run with a neutral `src/renderer/lint-probe.ts` still present. That file does not touch the `ipc.ts` exemption or any other file's lint result. The "no `lint-probe.ts` in `git status --porcelain`" bullet is **not met**: the file is still untracked. It must be deleted before commit and must never be staged.
 - **Inspect the config.** In `eslint.config.js`, every block that sets `no-restricted-properties` for a `src/renderer` file includes `...STUDIO_GLOBAL`, except the `src/renderer/studio/ipc.ts` block. The check: `grep -n "no-restricted-properties" eslint.config.js` returns only lines whose block either spreads `STUDIO_GLOBAL` or is the `ipc.ts` exemption.
