@@ -14,3 +14,5 @@ The comment is now wrong for this reader: a maintainer or QA agent who sees `Dev
 ```
 
 This change touches only a comment, so it needs no test of its own. The full suite runs later, in the Run gates phase.
+
+- **Deviations from plan:** Evidence downgrade on the whole-tree typecheck. I ran `bash devscene-scripts/typecheck.sh` from the repository root, and its verdict line was `FAIL: typecheck (exit 2)`. `npm run check` (`tsc -b && eslint . --max-warnings 0`) printed no diagnostics. The failing check was `npm run format` (`prettier --check .`), which printed `All matched files use Prettier code style!` and then exited 2 on `EACCES: permission denied` for root-level paths the run's sandbox masks as character devices: `.profile`, `.ripgreprc`, `.vscode`, `.zprofile`, `.zshrc` and others. This unit did not create or touch any of those paths. Its only change is a comment line in `src/renderer/ui/StartupError.tsx`, so the failure is outside the change. The Run gates phase's whole-tree typecheck run verifies it.

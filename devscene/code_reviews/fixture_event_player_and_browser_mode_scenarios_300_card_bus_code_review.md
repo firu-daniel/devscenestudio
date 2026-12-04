@@ -35,7 +35,7 @@ The two findings below are what remains.
 
 Each entry resolves to `devscene/code_reviews/fixture_event_player_and_browser_mode_scenarios_300_card_bus_code_review/finding_<K>.md` via its `**Finding K**` reference.
 
-1. [ ] **Finding 1** — Name the unsupported `?speed=` beside the unknown `?scenario=` in `StartupError`'s header comment. _(layer: renderer)_
+1. [x] **Finding 1** — Name the unsupported `?speed=` beside the unknown `?scenario=` in `StartupError`'s header comment. _(layer: renderer)_
 2. [ ] **Finding 2** — Shift `busyBoard`'s snapshot `updatedAt` back one minute so the column-move `upsert` is strictly newer. _(layer: renderer)_
 
 ---
