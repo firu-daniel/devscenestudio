@@ -1,8 +1,16 @@
 import type { StudioApi } from "../../shared/contract/studio-api";
 import type { LiveEvent, Unsubscribe } from "../../shared/contract/studio-live";
 import { LiveEventKind } from "../../shared/domain/enums/live/live-event-kinds";
+import { RunDetailErrorCode } from "../../shared/domain/enums/runs/run-detail-error-codes";
+import type { Issue } from "../../shared/domain/issue";
+import { err, ok } from "../../shared/domain/result";
+import type { Run } from "../../shared/domain/run";
 import { DEFAULT_SCENARIO, scenarios } from "./fixtures";
 import type { LiveTrack, Timed } from "./fixtures";
+
+// main.tsx reads this through the same dynamic import that loads the adapter, so the Electron
+// build stays fixture-free.
+export { FIXTURE_REPO } from "./fixtures/common";
 
 // The browser-mode adapter: an in-memory StudioApi playing one scenario. main.tsx loads
 // this module with a dynamic import only when MODE === "browser", so the Electron build
@@ -10,6 +18,8 @@ import type { LiveTrack, Timed } from "./fixtures";
 // agent clears storage between cases (06 §6). Each subscribe sends the snapshot
 // asynchronously, then the timed events through `setTimeout`; `?speed=0` sends every timed
 // event at once (07 §4.1 step 4; 06 §6 "Timed events"); unsubscribe clears the timers.
+// getRunDetail answers on a later tick, like IPC, from the runs and Issues this adapter has
+// delivered so far, not from the scenario's snapshot.
 
 // The fixture marker. scripts/check-fixture-marker.mjs searches build output for this same
 // literal: dist/browser must contain it and dist/renderer (Electron) must not (07 §2 row 14,
@@ -52,6 +62,31 @@ function play<T>(
   };
 }
 
+// Applies each delivered event to `state` before handing it on, so state tracks what subscribers saw.
+function tracking<T, Id>(
+  state: Map<Id, T>,
+  idOf: (item: T) => Id,
+  cb: (event: LiveEvent<T, Id>) => void,
+): (event: LiveEvent<T, Id>) => void {
+  return (event) => {
+    switch (event.kind) {
+      case LiveEventKind.Snapshot:
+        state.clear();
+        for (const item of event.items) state.set(idOf(item), item);
+        break;
+      case LiveEventKind.Upsert:
+        state.set(idOf(event.item), event.item);
+        break;
+      case LiveEventKind.Remove:
+        state.delete(event.id);
+        break;
+      case LiveEventKind.Status:
+        break;
+    }
+    cb(event);
+  };
+}
+
 function parseSpeedZero(params: URLSearchParams): boolean {
   const speed = params.get("speed");
   if (speed === null) {
@@ -90,14 +125,47 @@ export function createFixtureStudio(search: string): StudioApi {
     ...timedSteps<LiveEvent<T, Id>>(track.events),
   ];
 
+  const runId = (run: Run) => run.branch;
+  const issueId = (issue: Issue) => issue.number;
+  const runs = new Map<string, Run>(
+    scenario.runs.snapshot.map((r) => [runId(r), r]),
+  );
+  const issues = new Map<number, Issue>(
+    scenario.issues.snapshot.map((i) => [issueId(i), i]),
+  );
+
   return {
     versions: Object.freeze({ ...scenario.versions }),
-    onRunsUpdated: (repo, cb) => play(trackSteps(scenario.runs), cb),
-    onIssuesUpdated: (repo, cb) => play(trackSteps(scenario.issues), cb),
+    onRunsUpdated: (repo, cb) =>
+      play(trackSteps(scenario.runs), tracking(runs, runId, cb)),
+    onIssuesUpdated: (repo, cb) =>
+      play(trackSteps(scenario.issues), tracking(issues, issueId, cb)),
     onLogLines: (repo, branch, cb) =>
       Object.hasOwn(scenario.logs, branch)
         ? play(timedSteps(scenario.logs[branch]!), cb)
         : () => {},
     setVisible: () => {},
+    getRunDetail: (repo, branch) =>
+      new Promise((resolve) => {
+        setTimeout(() => {
+          const run = runs.get(branch);
+          resolve(
+            freezeCopy(
+              run === undefined
+                ? err({
+                    code: RunDetailErrorCode.NotFound,
+                    message: `No run on branch "${branch}" in scenario "${name}".`,
+                  })
+                : ok({
+                    run,
+                    issue:
+                      run.issue === null
+                        ? null
+                        : (issues.get(run.issue) ?? null),
+                  }),
+            ),
+          );
+        }, 0);
+      }),
   };
 }

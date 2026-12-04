@@ -34,7 +34,7 @@ Each entry resolves 1:1 to `devscene/task_plans/board_run_detail_and_log_tail_on
 2. [x] **Task 2** — `LogRing<T>`: the fixed-capacity, seq-keyed log ring _(layer: shared)_ _(points: 15)_
 3. [x] **Task 3** — `BOARD_COLUMNS`, board item ids and the placement function `placeBoardItems` _(layer: shared)_ _(points: 15)_
 4. [x] **Task 4** — Fixture scenarios: `Run.issue` everywhere, `busyBoard` as 300 cards of runs and open Issues _(layer: renderer)_ _(points: 15)_
-5. [ ] **Task 5** — Fixture adapter answers `getRunDetail` asynchronously and exports its repo _(layer: renderer)_ _(points: 15)_
+5. [x] **Task 5** — Fixture adapter answers `getRunDetail` asynchronously and exports its repo _(layer: renderer)_ _(points: 15)_
 6. [ ] **Task 6** — Board store: `createBoardStore`, `applyRunsEvent` / `applyIssuesEvent`, identity-preserving columns _(layer: renderer)_ _(points: 20)_
 7. [ ] **Task 7** — One `QueryClient` with 03's defaults and the `runDetail` invalidation bridge _(layer: renderer)_ _(points: 10)_
 8. [ ] **Task 8** — Board hooks: `BoardStoreContext`, `useBoardLive`, `useColumn`, `useBoardItem`, `useConnectionStatus`, `useBoardPopulated` _(layer: renderer)_ _(points: 20)_

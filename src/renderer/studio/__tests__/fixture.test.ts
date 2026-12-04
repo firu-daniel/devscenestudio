@@ -1,9 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunsEvent } from "../../../shared/contract/studio-live";
 import { LiveEventKind } from "../../../shared/domain/enums/live/live-event-kinds";
+import { RunDetailErrorCode } from "../../../shared/domain/enums/runs/run-detail-error-codes";
+import { RunPhase } from "../../../shared/domain/enums/runs/run-phases";
 import type { RepoId } from "../../../shared/domain/repo";
-import { createFixtureStudio, FIXTURE_MARKER } from "../fixture";
+import { createFixtureStudio, FIXTURE_MARKER, FIXTURE_REPO } from "../fixture";
 import { DEFAULT_SCENARIO, scenarios } from "../fixtures";
+import { FIXTURE_REPO as COMMON_FIXTURE_REPO } from "../fixtures/common";
 
 const defaultScenario = scenarios[DEFAULT_SCENARIO]!;
 
@@ -203,5 +206,106 @@ describe("createFixtureStudio live members", () => {
     const api = createFixtureStudio("");
     expect(api.setVisible(true)).toBeUndefined();
     expect(api.setVisible(false)).toBeUndefined();
+  });
+});
+
+describe("FIXTURE_REPO", () => {
+  it("is exported by the adapter module", () => {
+    expect(FIXTURE_REPO).toBe(COMMON_FIXTURE_REPO);
+  });
+});
+
+describe("createFixtureStudio getRunDetail", () => {
+  const repo = "owner/repo" as RepoId;
+  const busyBoard = scenarios.busyBoard!;
+  const loggedBranch = Object.keys(busyBoard.logs)[0]!;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const detail = async (search: string, branch: string) => {
+    const pending = createFixtureStudio(search).getRunDetail(repo, branch);
+    await vi.advanceTimersByTimeAsync(0);
+    return pending;
+  };
+
+  it("is asynchronous", async () => {
+    let settled = false;
+    const pending = createFixtureStudio("")
+      .getRunDetail(repo, loggedBranch)
+      .then(() => {
+        settled = true;
+      });
+    await Promise.resolve();
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(0);
+    await pending;
+    expect(settled).toBe(true);
+  });
+
+  it.each(Object.keys(scenarios))(
+    "answers ok for every snapshot run in scenario %s",
+    async (name) => {
+      const api = createFixtureStudio(`?scenario=${name}`);
+      for (const run of scenarios[name]!.runs.snapshot) {
+        const pending = api.getRunDetail(repo, run.branch);
+        await vi.advanceTimersByTimeAsync(0);
+        const result = await pending;
+        expect(result.ok).toBe(true);
+        if (result.ok) expect(result.value.run).toEqual(run);
+      }
+    },
+  );
+
+  it("carries the logging run's linked Issue", async () => {
+    const run = busyBoard.runs.snapshot.find((r) => r.branch === loggedBranch)!;
+    expect(run.issue).not.toBeNull();
+    const result = await detail("", loggedBranch);
+    expect(result.ok && result.value.issue).toEqual(
+      busyBoard.issues.snapshot.find((i) => i.number === run.issue),
+    );
+  });
+
+  it("gives issue null for a run with no Issue", async () => {
+    const run = busyBoard.runs.snapshot.find((r) => r.issue === null)!;
+    const result = await detail("", run.branch);
+    expect(result.ok).toBe(true);
+    expect(result.ok && result.value.issue).toBeNull();
+  });
+
+  it("answers not_found for an unknown branch", async () => {
+    const result = await detail("?scenario=empty", "fixture/nope");
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error.code).toBe(RunDetailErrorCode.NotFound);
+      expect(result.error.message).toContain("fixture/nope");
+      expect(result.error.message).toContain("empty");
+    }
+  });
+
+  it("reflects a delivered upsert, not the stale snapshot", async () => {
+    const api = createFixtureStudio("?scenario=busyBoard&speed=0");
+    api.onRunsUpdated(repo, () => {});
+    await vi.runAllTimersAsync();
+    const pending = api.getRunDetail(repo, "fixture/card-001");
+    await vi.advanceTimersByTimeAsync(0);
+    const result = await pending;
+    expect(result.ok && result.value.run.phase).toBe(RunPhase.Running);
+  });
+
+  it("resolves a deep-frozen value", async () => {
+    const result = await detail("", loggedBranch);
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(Object.isFrozen(result.value)).toBe(true);
+      expect(Object.isFrozen(result.value.run)).toBe(true);
+      expect(Object.isFrozen(result.value.issue)).toBe(true);
+    }
   });
 });
