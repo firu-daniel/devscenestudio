@@ -43,3 +43,9 @@ This hook instantiates it as `LogRing<LogLine>`.
 - `src/renderer/state/__tests__/use-log-tail.test.ts` passes.
 - `src/renderer/state/perf.ts` is the only module that writes `window.__perf` or calls `performance.mark` (`git grep -n "__perf\|performance.mark" -- src/renderer` hits are confined to `src/renderer/state/perf.ts`, `src/renderer/global.d.ts` and test files).
 - No new top-level module under `src/renderer`: `src/renderer/perf.ts` does not exist.
+
+**Deviations from plan:**
+
+- `useLogTail` also requests one frame right after subscribing, publishing the new empty ring; without it a changed `branch` kept rendering the previous branch's ring until the new branch's first batch arrived. A batch that appends nothing (every `seq` dropped) schedules no frame. The branch-change test therefore asserts the empty ring after one frame.
+- Evidence downgrade, whole-tree typecheck: `bash devscene-scripts/typecheck.sh` ended `FAIL: typecheck (exit 2)`. `tsc -b` reported two errors, both outside this unit's change: `src/preload/preload.ts(20,3)` TS1360 and `src/renderer/__tests__/App.test.tsx(8,19)` TS2345, each a `StudioApi` object literal missing `getRunDetail` (a verb added by an earlier task; neither file nor that symbol is touched here). `tsc -b` reported no error in any file this unit wrote. Because `check` is `tsc -b && eslint …`, ESLint did not run, so lint of this unit's files is unverified; a direct `npx eslint` call was refused. The Run gates phase's whole-tree typecheck run verifies both.
+- The `git grep` verification bullet sees only tracked files, so it was run as `grep -rn "__perf\|performance.mark" src/renderer`: hits are confined to `src/renderer/state/perf.ts`, `src/renderer/global.d.ts` and `src/renderer/state/__tests__/use-log-tail.test.ts`.
