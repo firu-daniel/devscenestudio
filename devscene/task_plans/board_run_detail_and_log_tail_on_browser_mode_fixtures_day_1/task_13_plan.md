@@ -31,3 +31,8 @@
 
 - `src/renderer/features/board/__tests__/BoardScreen.test.tsx` passes.
 - `BoardScreen.tsx` reads the column list only from `BOARD_COLUMNS` and calls no `getStudio()` member.
+
+**Deviations from plan:**
+
+- Evidence downgrade, whole-tree typecheck. `bash devscene-scripts/typecheck.sh` (the configured `commands.typecheck`) ended `FAIL: typecheck (exit 2)`. Failing checks: `tsc -b` TS1360 in `src/preload/preload.ts` (`studioApi` literal lacks `getRunDetail`) and TS2345 in `src/renderer/__tests__/App.test.tsx` (the fake passed to `installStudio` lacks `getRunDetail`). Neither file is in this unit's change, and neither error names a symbol this unit defined: both come from `StudioApi` gaining `getRunDetail` in an earlier task. Because `npm run check` is `tsc -b && eslint .`, ESLint did not run, so this unit's three files are not lint-verified. The `prettier --check .` step passed. The Run gates phase's whole-tree typecheck run verifies this.
+- No icons: the plan allows lucide-react "if any", and the state is shown by a coloured dot plus the state text and `data-state`.
