@@ -2,10 +2,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunsEvent } from "../../../shared/contract/studio-live";
 import { LiveEventKind } from "../../../shared/domain/enums/live/live-event-kinds";
 import type { RepoId } from "../../../shared/domain/repo";
-import { createFixtureStudio } from "../fixture";
+import { createFixtureStudio, FIXTURE_MARKER } from "../fixture";
 import { DEFAULT_SCENARIO, scenarios } from "../fixtures";
 
 const defaultScenario = scenarios[DEFAULT_SCENARIO]!;
+
+describe("FIXTURE_MARKER", () => {
+  it("is the literal scripts/check-fixture-marker.mjs restates", () => {
+    expect(FIXTURE_MARKER).toBe("studio-browser-fixture");
+  });
+});
 
 describe("createFixtureStudio", () => {
   it("names busyBoard as the default scenario", () => {
@@ -29,6 +35,9 @@ describe("createFixtureStudio", () => {
     expect(() => createFixtureStudio("?scenario=nope")).toThrow(
       'Unknown scenario "nope". Known scenarios: busyBoard, empty, parkedRun, reconnecting.',
     );
+    expect(() => createFixtureStudio("?scenario=nope")).toThrow(
+      new RegExp(`^${FIXTURE_MARKER}: Unknown scenario "nope"`),
+    );
   });
 
   it("does not treat inherited object keys as scenarios", () => {
@@ -40,6 +49,9 @@ describe("createFixtureStudio", () => {
   it("rejects a speed other than 0", () => {
     expect(() => createFixtureStudio("?speed=fast")).toThrow(
       'Unsupported speed "fast". Use ?speed=0, or omit it for real time.',
+    );
+    expect(() => createFixtureStudio("?speed=fast")).toThrow(
+      new RegExp(`^${FIXTURE_MARKER}: Unsupported speed "fast"`),
     );
   });
 
