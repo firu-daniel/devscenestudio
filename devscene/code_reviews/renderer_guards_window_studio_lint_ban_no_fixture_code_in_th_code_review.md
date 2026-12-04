@@ -35,7 +35,7 @@ One documentation finding remains.
 
 **This section is the single source of truth for the per-item fix loop.** The orchestrator works through the `[ ]` entries from top to bottom. The committing role flips each entry to `[x]` when that fix's commit lands.
 
-1. [ ] **Finding 1** — Record the CI build and fixture-marker steps, and the `dist/` folder coupling, in `.claude/context/conventions.md` _(layer: general)_
+1. [x] **Finding 1** — Record the CI build and fixture-marker steps, and the `dist/` folder coupling, in `.claude/context/conventions.md` _(layer: general)_
 
 ---
 
