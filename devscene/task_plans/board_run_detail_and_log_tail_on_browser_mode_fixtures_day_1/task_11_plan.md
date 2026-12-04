@@ -51,3 +51,11 @@
 - `src/renderer/features/run-detail/__tests__/RunDetailScreen.test.tsx` passes.
 - `ExternalLink.tsx` imports neither `src/renderer/state/` nor `src/renderer/studio/`.
 - `git grep -n '/run/' -- src/renderer ':!**/__tests__/**'` hits only `paths.ts`, so every link to the detail is built through `runDetailPath`.
+
+**Deviations from plan:**
+
+- `RunDetailRoute` does not decode the param: the decoded-branch case passes with `useParams().branch` used as-is, so React Router 8 already decodes it, and decoding again would corrupt a branch containing `%`.
+- `RunDetailScreen.tsx` also exports `RunDetailErrorState`, which `RunDetailRoute` renders for a missing `:branch` param so both error paths share one `run-detail-error` element. The linked Issue is rendered through `ExternalLink` as well as the PR.
+- The `git grep` verification bullet was run as `grep -rn --exclude-dir=__tests__ '/run/' src/renderer`, because `git grep` does not search the new files while they are untracked. Hits: `paths.ts` only (`RUN_DETAIL_ROUTE`, `runDetailPath`).
+- Evidence downgrade: the whole-tree `bash devscene-scripts/typecheck.sh` ended `FAIL: typecheck (exit 2)`. `tsc -b` failed in two files only: `src/preload/preload.ts` (TS1360, `getRunDetail` missing; the preload member is Task 16's) and `src/renderer/__tests__/App.test.tsx` (TS2345, `getRunDetail` missing from its fake; Task 14's). Both are outside this unit's change and match the red window from Task 1 to Task 16 that the story index accepts. Because `check` is `tsc -b && eslint .`, ESLint did not run, so this unit's files have **not been linted**. `prettier --check .` passed. The Run gates phase's whole-tree `<typecheck_cmd>` run verifies both.
+- Verification `ExternalLink.tsx imports neither state/ nor studio/` was checked by reading the file: its only import is `import type { ReactNode } from "react"`.
