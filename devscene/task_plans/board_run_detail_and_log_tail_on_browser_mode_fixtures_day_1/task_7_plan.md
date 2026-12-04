@@ -30,3 +30,7 @@
 
 - `src/renderer/state/__tests__/query-client.test.ts` passes.
 - `query-client.ts` imports nothing from `src/renderer/studio/` and holds no Zustand state.
+
+**Deviations from plan:**
+
+- Evidence downgrade: the whole-tree typecheck failed outside this unit's change. Ran `bash devscene-scripts/typecheck.sh` (`commands.typecheck`, as written) from the repo root; verdict line `FAIL: typecheck (exit 2)`. Failing checks: `tsc -b` TS1360 in `src/preload/preload.ts` (object literal `satisfies StudioApi` lacks `getRunDetail`) and TS2345 in `src/renderer/__tests__/App.test.tsx` (the `installStudio` stub lacks `getRunDetail`). Both come from `StudioApi.getRunDetail` added by an earlier task; neither file is touched by, or imports, `src/renderer/state/query-client.ts`. Because `tsc -b` failed, the `&& eslint . --max-warnings 0` half did not run, so lint over the two new files is unverified here; `prettier --check .` ran and passed. The Run gates phase's whole-tree typecheck run verifies it.

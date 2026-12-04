@@ -36,7 +36,7 @@ Each entry resolves 1:1 to `devscene/task_plans/board_run_detail_and_log_tail_on
 4. [x] **Task 4** — Fixture scenarios: `Run.issue` everywhere, `busyBoard` as 300 cards of runs and open Issues _(layer: renderer)_ _(points: 15)_
 5. [x] **Task 5** — Fixture adapter answers `getRunDetail` asynchronously and exports its repo _(layer: renderer)_ _(points: 15)_
 6. [x] **Task 6** — Board store: `createBoardStore`, `applyRunsEvent` / `applyIssuesEvent`, identity-preserving columns _(layer: renderer)_ _(points: 20)_
-7. [ ] **Task 7** — One `QueryClient` with 03's defaults and the `runDetail` invalidation bridge _(layer: renderer)_ _(points: 10)_
+7. [x] **Task 7** — One `QueryClient` with 03's defaults and the `runDetail` invalidation bridge _(layer: renderer)_ _(points: 10)_
 8. [ ] **Task 8** — Board hooks: `BoardStoreContext`, `useBoardLive`, `useColumn`, `useBoardItem`, `useConnectionStatus`, `useBoardPopulated` _(layer: renderer)_ _(points: 20)_
 9. [ ] **Task 9** — `useLogTail` with per-frame rendering, and the renderer perf hooks on `window.__perf` _(layer: renderer)_ _(points: 20)_
 10. [ ] **Task 10** — `LogTail` component: virtualised 16 px rows, follow toggle, `skipped` markers _(layer: renderer)_ _(points: 20)_
