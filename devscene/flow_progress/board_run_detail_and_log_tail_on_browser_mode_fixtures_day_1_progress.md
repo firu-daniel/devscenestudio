@@ -11,7 +11,7 @@ Source: devscene/task_prompts/board_run_detail_and_log_tail_on_browser_mode_fixt
   - screened: devscene/task_prompts/board_run_detail_and_log_tail_on_browser_mode_fixtures_day_1_task_prompt.md sha256=d62a58aacce6d19a26045b280530ac94cb91278b1cc7744ec7ce25956fde7300
 - [x] P1. Task plan converged (business_parity + architecture + task-plan-reviewer all PASS)
 - [-] P2. UI-test plan converged (ui-tests-plan-reviewer PASS) — or no_ui
-- [ ] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
+- [x] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
 
 ## Implementation
 - [ ] A.      Tasks implemented (story-index readiness all [x])
