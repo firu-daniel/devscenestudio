@@ -11,7 +11,7 @@ Source: devscene/task_prompts/research_board_columns_are_studio_s_roles_are_gith
   - screened: devscene/task_prompts/research_board_columns_are_studio_s_roles_are_github_s_enfor_task_prompt.md sha256=e549a29c5218d37db84c0ed174fe8d128e77bd89b9f0ceb60efc56cdd09ef22e
 - [x] P1. Task plan converged (business_parity + architecture + task-plan-reviewer all PASS)
 - [-] P2. UI-test plan converged (ui-tests-plan-reviewer PASS) — or no_ui
-- [ ] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
+- [x] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
 
 ## Implementation
 - [ ] A.      Tasks implemented (story-index readiness all [x])
