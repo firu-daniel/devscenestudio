@@ -1,4 +1,6 @@
 import type { RepoId } from "../domain/repo";
+import type { Result } from "../domain/result";
+import type { RunDetail, RunDetailError } from "../domain/run-detail";
 import type { RuntimeVersions } from "../domain/versions";
 import type {
   IssuesEvent,
@@ -30,4 +32,10 @@ export interface StudioApi {
   ) => Unsubscribe;
   // The renderer's visibility report; only main's scheduler reads it (07 §2 row 5; 03 §6).
   readonly setVisible: (visible: boolean) => void;
+  // The first verb that can fail: it returns a `Result` rather than throwing. Its reads land in
+  // TanStack Query, never in the board store (07 §3.5).
+  readonly getRunDetail: (
+    repo: RepoId,
+    branch: string,
+  ) => Promise<Result<RunDetail, RunDetailError>>;
 }
