@@ -57,6 +57,16 @@ fi
 npm test "$@"
 status=$?
 
+# The whole-suite run (no arguments: the Run gates phase) also builds the app, which catches
+# bundling failures `tsc -b` cannot, such as a renderer import Vite will not resolve. A call naming
+# test files (a unit running the tests it wrote) skips it. It runs even after a failing suite, so
+# one log reports both.
+if [ "$#" -eq 0 ]; then
+  npm run build
+  build_status=$?
+  if [ "$status" -eq 0 ]; then status=$build_status; fi
+fi
+
 # Exactly one verdict line, so no caller ever appends an exit-code probe to this script. That
 # compound form is what an unattended run's permission mode refuses.
 if [ "$status" -eq 0 ]; then
