@@ -11,7 +11,7 @@ Source: devscene/task_prompts/renderer_guards_window_studio_lint_ban_no_fixture_
   - screened: devscene/task_prompts/renderer_guards_window_studio_lint_ban_no_fixture_code_in_th_task_prompt.md sha256=b31d76f5a09be9c67419ff141d11b4461c364d2e09ac84204d5ac99e21e74aef
 - [x] P1. Task plan converged (business_parity + architecture + task-plan-reviewer all PASS)
 - [-] P2. UI-test plan converged (ui-tests-plan-reviewer PASS) — or no_ui
-- [ ] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
+- [x] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
 
 ## Implementation
 - [ ] A.      Tasks implemented (story-index readiness all [x])
