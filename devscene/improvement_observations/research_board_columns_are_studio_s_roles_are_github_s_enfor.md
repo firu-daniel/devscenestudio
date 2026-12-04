@@ -1,0 +1,5 @@
+## End-of-branch reviewers produced no change on a research-only branch
+- **category:** optimization
+- **evidence:** Zero-yield phase trip-wire. The branch has 2 tasks, both editing `research/` prose only. Phase A2 `architecture-reviewer` returned `verdict: PASS` and wrote no file (no `devscene/architecture_branch_reviews/research_board_columns_are_studio_s_roles_are_github_s_enfor_arch_review.md`). Phase B `branch-reviewer` wrote `devscene/code_reviews/research_board_columns_are_studio_s_roles_are_github_s_enfor_code_review.md` with 0 readiness entries, and B.2 `review-plan-reviewer` returned PASS with no file. Phase C2 `skeptic-reviewer` returned `verdict: PASS` with no file. That is 4 end-of-branch dispatches over 1 branch with 0 changes, alongside 2 plan-review dispatches (architecture and task-plan reviewers) that also passed on round 0.
+- **cost this run:** 4 end-of-branch reviewer dispatches (#5, #6, #7, #9 of 10 this session) produced no change.
+- **hypothesis:** (guess) a diff limited to `research/` gives the end-of-branch reviewers little to find.
