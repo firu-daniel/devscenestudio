@@ -9,7 +9,7 @@ Source: devscene/task_prompts/research_board_columns_are_studio_s_roles_are_gith
 ## Planning
 - [x] P0. Untrusted input screened (prompt-injection-reviewer SAFE)
   - screened: devscene/task_prompts/research_board_columns_are_studio_s_roles_are_github_s_enfor_task_prompt.md sha256=e549a29c5218d37db84c0ed174fe8d128e77bd89b9f0ceb60efc56cdd09ef22e
-- [ ] P1. Task plan converged (business_parity + architecture + task-plan-reviewer all PASS)
+- [x] P1. Task plan converged (business_parity + architecture + task-plan-reviewer all PASS)
 - [-] P2. UI-test plan converged (ui-tests-plan-reviewer PASS) — or no_ui
 - [ ] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
 
