@@ -35,7 +35,7 @@ function card(i: number): Run {
     repo: FIXTURE_REPO,
     branch: `fixture/card-${String(i + 1).padStart(3, "0")}`,
     phase,
-    updatedAt: isoMinutesBefore(i),
+    updatedAt: isoMinutesBefore(i + 1),
     openQuestions: parked ? 1 + (i % 3) : 0,
     pr: hasPr
       ? {
