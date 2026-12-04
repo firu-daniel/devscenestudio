@@ -37,4 +37,4 @@ Each entry resolves 1:1 to a self-contained `devscene/task_plans/renderer_guards
 
 1. [x] **Task 1** — Add `FIXTURE_MARKER` to the fixture adapter and keep it live in the browser bundle _(layer: renderer)_ _(points: 8)_
 2. [x] **Task 2** — Ban `window.studio` reads in the renderer outside `studio/ipc.ts` in `eslint.config.js` _(layer: general)_ _(points: 10)_
-3. [ ] **Task 3** — Add the fixture-marker build check, its `devscene-scripts` wrapper, and the CI `checks` steps _(layer: general)_ _(points: 15)_
+3. [x] **Task 3** — Add the fixture-marker build check, its `devscene-scripts` wrapper, and the CI `checks` steps _(layer: general)_ _(points: 15)_
