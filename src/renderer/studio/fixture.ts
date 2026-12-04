@@ -18,8 +18,8 @@ export { FIXTURE_REPO } from "./fixtures/common";
 // agent clears storage between cases (06 §6). Each subscribe sends the snapshot
 // asynchronously, then the timed events through `setTimeout`; `?speed=0` sends every timed
 // event at once (07 §4.1 step 4; 06 §6 "Timed events"); unsubscribe clears the timers.
-// getRunDetail answers on a later tick, like IPC, from the runs and Issues this adapter has
-// delivered so far, not from the scenario's snapshot.
+// getRunDetail answers on a later tick, like IPC, from the scenario's snapshot as updated by
+// every runs and Issues event this adapter has delivered since, so a delivered upsert wins.
 
 // The fixture marker. scripts/check-fixture-marker.mjs searches build output for this same
 // literal: dist/browser must contain it and dist/renderer (Electron) must not (07 §2 row 14,

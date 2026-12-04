@@ -32,3 +32,5 @@ As written, the comment would lead a reader to expect `not_found` before the fir
 ```
 
 This changes a comment only and runs no test. The full suite runs later, in the Run gates phase.
+
+- **Deviations from plan:** Evidence downgrade — whole-tree typecheck failed outside this change. Ran `bash devscene-scripts/typecheck.sh` from the checkout root; verdict line `FAIL: typecheck (exit 1)`. `tsc -b` and `prettier --check .` passed; the one failing check is ESLint `@typescript-eslint/switch-exhaustiveness-check` in `src/renderer/features/board/ConnectionStatus.tsx` ("Switch is not exhaustive. Cases not matched: \"connecting\" | undefined"). That file is not in this unit's diff (`git diff --name-only HEAD` lists only `src/renderer/studio/fixture.ts`), and the unit changed only comment lines, so it defined or changed no symbol. The Run gates phase's whole-tree typecheck run verifies it.
