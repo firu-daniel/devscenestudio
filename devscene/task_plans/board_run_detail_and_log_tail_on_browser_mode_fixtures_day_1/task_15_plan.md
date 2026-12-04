@@ -34,3 +34,9 @@
 
 - `src/renderer/studio/__tests__/busy-board-board.test.tsx` passes.
 - The assertions read identities from the recorded store transitions, not from DOM nodes, which persist across re-renders and would prove nothing.
+
+**Deviations from plan:**
+
+- The upsert transition is selected as the pair where `prev.runs.has("fixture/card-001")` and its entry changed; without the `has` guard the first runs snapshot (empty map → 300 runs) also matches. The test asserts exactly one such pair.
+- Evidence downgrade: `bash devscene-scripts/typecheck.sh` (whole tree) failed with `FAIL: typecheck (exit 2)`. Failing check: `tsc -b`, one error, `src/preload/preload.ts(20,3): error TS1360` — `Property 'getRunDetail' is missing` from the preload's `StudioApi` object. It lies outside this unit's change: this unit created only `src/renderer/studio/__tests__/busy-board-board.test.tsx` and defined no symbol in `src/preload` or the contract. Because `tsc -b` failed, the `eslint . --max-warnings 0` half of `npm run check` did not run, so the new file is not lint-verified; `prettier --check .` passed. The Run gates phase's whole-tree typecheck run verifies it.
+- The single-file test run passed (1 test); vitest's GitHub Actions reporter then logged `EROFS: read-only file system` writing the step summary under `/home/runner/work/_temp/_runner_file_commands/` — a sandboxed side output outside the run copy, not part of the test result.
