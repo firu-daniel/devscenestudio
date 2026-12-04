@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 import type { RunsEvent } from "../../../../shared/contract/studio-live";
 import { ConnectionState } from "../../../../shared/domain/enums/live/connection-states";
 import { LiveEventKind } from "../../../../shared/domain/enums/live/live-event-kinds";
+import {
+  issueItemId,
+  parseBoardItemId,
+  placeBoardItems,
+} from "../../../../shared/domain/board";
+import { BoardItemKind } from "../../../../shared/domain/enums/board/board-item-kinds";
 import { BoardColumn } from "../../../../shared/domain/enums/runs/board-columns";
 import { RunPhase } from "../../../../shared/domain/enums/runs/run-phases";
 import type { Run } from "../../../../shared/domain/run";
@@ -95,11 +101,32 @@ describe.each(Object.keys(scenarios))("scenario %s", (name) => {
 describe("busyBoard", () => {
   const s = scenario("busyBoard");
 
-  it("holds 300 runs filling every board column", () => {
-    expect(s.runs.snapshot).toHaveLength(300);
-    const columns = new Set(s.runs.snapshot.map(columnOf));
+  it("holds 300 cards filling every board column", () => {
+    const placed = placeBoardItems(s.runs.snapshot, s.issues.snapshot);
+    let total = 0;
     for (const column of Object.values(BoardColumn)) {
-      expect(columns.has(column)).toBe(true);
+      expect(placed[column].length).toBeGreaterThan(0);
+      total += placed[column].length;
+    }
+    expect(total).toBe(300);
+  });
+
+  it("holds 30 to 50 Issue cards and runs linked to snapshot Issues", () => {
+    const placed = placeBoardItems(s.runs.snapshot, s.issues.snapshot);
+    const issueCards = Object.values(placed)
+      .flat()
+      .filter((id) => parseBoardItemId(id).kind === BoardItemKind.Issue);
+    expect(issueCards.length).toBeGreaterThanOrEqual(30);
+    expect(issueCards.length).toBeLessThanOrEqual(50);
+
+    const snapshotNumbers = new Set(s.issues.snapshot.map((i) => i.number));
+    const linked = new Set<number>();
+    for (const run of s.runs.snapshot) {
+      if (run.issue !== null) linked.add(run.issue);
+    }
+    expect([...linked].some((n) => snapshotNumbers.has(n))).toBe(true);
+    for (const n of linked) {
+      expect(issueCards).not.toContain(issueItemId(n));
     }
   });
 

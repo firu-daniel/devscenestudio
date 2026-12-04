@@ -12,7 +12,23 @@ import {
 } from "./common";
 import type { Scenario, Timed } from "./index";
 
+// Cards are runs plus open Issues no run was started from.
 const CARD_COUNT = 300;
+const OPEN_ISSUE_COUNT = 40;
+const RUN_COUNT = CARD_COUNT - OPEN_ISSUE_COUNT;
+
+// Runs with `i % LINK_EVERY === 1` link an Issue in the snapshot; card 1 is one of them.
+const LINK_EVERY = 10;
+const LINKED_ISSUE_BASE = 200;
+// Linked to an Issue absent from the snapshot: a closed one.
+const CLOSED_LINK_CARD = 5;
+const CLOSED_ISSUE = 90;
+
+function linkedIssue(i: number): number | null {
+  if (i % LINK_EVERY === 1) return LINKED_ISSUE_BASE + i;
+  if (i === CLOSED_LINK_CARD) return CLOSED_ISSUE;
+  return null;
+}
 
 // Card 0 must stay queued and card 1 running: the one event moves card 0, and card 1 owns the logs.
 const PHASE_CYCLE: readonly RunPhase[] = [
@@ -44,11 +60,12 @@ function card(i: number): Run {
           merged: phase === RunPhase.Done,
         }
       : null,
+    issue: linkedIssue(i),
   };
 }
 
 const cards: Run[] = [];
-for (let i = 0; i < CARD_COUNT; i++) {
+for (let i = 0; i < RUN_COUNT; i++) {
   cards.push(card(i));
 }
 const card0 = cards[0]!;
@@ -103,6 +120,23 @@ const issues: Issue[] = [
     url: issueUrl(104),
   },
 ];
+for (let n = 105; issues.length < OPEN_ISSUE_COUNT; n++) {
+  issues.push({
+    repo: FIXTURE_REPO,
+    number: n,
+    title: `Open fixture Issue ${n}`,
+    url: issueUrl(n),
+  });
+}
+for (const run of cards) {
+  if (run.issue === null || run.issue === CLOSED_ISSUE) continue;
+  issues.push({
+    repo: FIXTURE_REPO,
+    number: run.issue,
+    title: `Fixture Issue ${run.issue}, started as ${run.branch}`,
+    url: issueUrl(run.issue),
+  });
+}
 
 export const busyBoard: Scenario = {
   versions: FIXTURE_VERSIONS,
