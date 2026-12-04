@@ -24,3 +24,7 @@ This is the catch-all task and ships last, because it is the last implementer of
 
 - The whole-tree typecheck passes with no remaining error from Task 1's contract change.
 - `preload.ts` still imports only `electron` and `src/shared` modules, and exposes exactly one object through `contextBridge.exposeInMainWorld("studio", …)`.
+
+**Deviations from plan:**
+
+- Evidence downgrade — whole-tree typecheck failed outside this unit's change. Command run as written from the repo root: `bash devscene-scripts/typecheck.sh`. Verdict line: `FAIL: typecheck (exit 1)`. `tsc -b` passed: it printed no error and the script went on to ESLint, so Task 1's contract change no longer leaves a type error. The one failing check is ESLint `@typescript-eslint/switch-exhaustiveness-check` at `src/renderer/features/board/ConnectionStatus.tsx` 8:11 (`tone`): "Switch is not exhaustive. Cases not matched: "connecting" | undefined". It is outside this change because that file is in the `renderer` layer, was last touched by commit `e0051f4` (Task 13), and does not import `src/preload`. This unit edited only `src/preload/preload.ts`. Prettier `--check` passed. The Run gates phase's whole-tree `bash devscene-scripts/typecheck.sh` run checks it again.
