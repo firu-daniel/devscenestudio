@@ -1,26 +1,95 @@
 import type { StudioApi } from "../../shared/contract/studio-api";
-import type { Unsubscribe } from "../../shared/contract/studio-live";
+import type { LiveEvent, Unsubscribe } from "../../shared/contract/studio-live";
+import { LiveEventKind } from "../../shared/domain/enums/live/live-event-kinds";
 import { DEFAULT_SCENARIO, scenarios } from "./fixtures";
+import type { LiveTrack, Timed } from "./fixtures";
 
 // The browser-mode adapter: an in-memory StudioApi playing one scenario. main.tsx loads
 // this module with a dynamic import only when MODE === "browser", so the Electron build
 // carries no fixture code. The scenario comes from the URL, not storage: the harness QA
-// agent clears storage between cases (06 §6). The live members subscribe to nothing until
-// the fixture event player issue fills them in.
-const unsubscribeNothing: Unsubscribe = () => {};
+// agent clears storage between cases (06 §6). Each subscribe sends the snapshot
+// asynchronously, then the timed events through `setTimeout`; `?speed=0` sends every timed
+// event at once (07 §4.1 step 4; 06 §6 "Timed events"); unsubscribe clears the timers.
+
+interface Step<T> {
+  readonly delay: number;
+  readonly value: T;
+}
+
+// A fresh deep-frozen copy per delivery, as IPC's structured clone plus the preload's freeze give.
+function freezeCopy<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return Object.freeze(value.map((v: unknown) => freezeCopy(v))) as T;
+  }
+  if (value !== null && typeof value === "object") {
+    const copy: Record<string, unknown> = {};
+    for (const [key, v] of Object.entries(value)) {
+      copy[key] = freezeCopy(v);
+    }
+    return Object.freeze(copy) as T;
+  }
+  return value;
+}
+
+// Equal delays fire in scheduling order, so a step scheduled first at delay 0 always arrives first.
+function play<T>(
+  steps: readonly Step<T>[],
+  cb: (value: T) => void,
+): Unsubscribe {
+  const timers = steps.map((step) =>
+    setTimeout(() => cb(freezeCopy(step.value)), step.delay),
+  );
+  return () => {
+    for (const timer of timers) {
+      clearTimeout(timer);
+    }
+  };
+}
+
+function parseSpeedZero(params: URLSearchParams): boolean {
+  const speed = params.get("speed");
+  if (speed === null) {
+    return false;
+  }
+  if (speed === "0") {
+    return true;
+  }
+  throw new Error(
+    `Unsupported speed "${speed}". Use ?speed=0, or omit it for real time.`,
+  );
+}
 
 export function createFixtureStudio(search: string): StudioApi {
-  const name = new URLSearchParams(search).get("scenario") ?? DEFAULT_SCENARIO;
+  const params = new URLSearchParams(search);
+  const name = params.get("scenario") ?? DEFAULT_SCENARIO;
   if (!Object.hasOwn(scenarios, name)) {
     const known = Object.keys(scenarios).join(", ");
     throw new Error(`Unknown scenario "${name}". Known scenarios: ${known}.`);
   }
   const scenario = scenarios[name]!;
+  const speedZero = parseSpeedZero(params);
+
+  const timedSteps = <T>(timeline: readonly Timed<T>[]): Step<T>[] =>
+    timeline.map((t) => ({ delay: speedZero ? 0 : t.at, value: t.value }));
+
+  const trackSteps = <T, Id>(
+    track: LiveTrack<LiveEvent<T, Id>>,
+  ): Step<LiveEvent<T, Id>>[] => [
+    {
+      delay: 0,
+      value: { kind: LiveEventKind.Snapshot, items: track.snapshot },
+    },
+    ...timedSteps<LiveEvent<T, Id>>(track.events),
+  ];
+
   return {
     versions: Object.freeze({ ...scenario.versions }),
-    onRunsUpdated: () => unsubscribeNothing,
-    onIssuesUpdated: () => unsubscribeNothing,
-    onLogLines: () => unsubscribeNothing,
+    onRunsUpdated: (repo, cb) => play(trackSteps(scenario.runs), cb),
+    onIssuesUpdated: (repo, cb) => play(trackSteps(scenario.issues), cb),
+    onLogLines: (repo, branch, cb) =>
+      Object.hasOwn(scenario.logs, branch)
+        ? play(timedSteps(scenario.logs[branch]!), cb)
+        : () => {},
     setVisible: () => {},
   };
 }

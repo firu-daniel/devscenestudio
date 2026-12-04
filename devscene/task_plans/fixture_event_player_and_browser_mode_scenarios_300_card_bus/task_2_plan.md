@@ -76,3 +76,8 @@
 - Run `bash devscene-scripts/typecheck.sh` on the whole tree. It is green: this task closes the story's red window, and no error names a file under `src/renderer`.
 - Run `grep -n "unsubscribeNothing\|scenarios.default" src/renderer/studio/fixture.ts src/renderer/studio/__tests__/fixture.test.ts`. It has no hits.
 - Run `git diff --name-only HEAD` and `git ls-files --others --exclude-standard`. Their output lists only paths in `### Targets` above (⊆ that list).
+
+**Deviations from plan:**
+
+- Evidence downgrade, whole-tree typecheck: `bash devscene-scripts/typecheck.sh` printed `FAIL: typecheck (exit 2)`. `tsc -b && eslint . --max-warnings 0` passed and Prettier printed `All matched files use Prettier code style!`. The exit-2 comes from Prettier's `EACCES: permission denied` on `.bash_profile`, `.bashrc`, `.gitconfig`, `.gitmodules`, `.idea`, `.mcp.json`, `.profile`, `.ripgreprc`, `.vscode`, `.zprofile` and `.zshrc` at the repository root. These are run-sandbox mount placeholders that this unit did not create or edit, so the failure lies outside the change. The Run gates phase's whole-tree typecheck verifies it.
+- `git ls-files --others --exclude-standard` also lists those placeholders plus `.claude/{agents,commands,hooks,launch.json,loop.md,output-styles,routines,scheduled_tasks.json,skills,workflows}` and `devscene/.mcp.json`. They are the same sandbox artifacts, not this unit's files. `git diff --name-only HEAD` lists only the two `### Targets` paths.
