@@ -58,13 +58,33 @@ npm test "$@"
 status=$?
 
 # The whole-suite run (no arguments: the Run gates phase) also builds the app, which catches
-# bundling failures `tsc -b` cannot, such as a renderer import Vite will not resolve. A call naming
-# test files (a unit running the tests it wrote) skips it. It runs even after a failing suite, so
+# bundling failures `tsc -b` cannot, such as a renderer import Vite will not resolve, and runs the
+# fixture-marker check below. A call naming test files (a unit running the tests it wrote) skips
+# both. It runs even after a failing suite, so
 # one log reports both.
 if [ "$#" -eq 0 ]; then
   npm run build
   build_status=$?
   if [ "$status" -eq 0 ]; then status=$build_status; fi
+
+  # The fixture-marker check, as CI's `checks` job runs it (07 §2 row 14): the Electron renderer
+  # build carries no browser-mode fixture code, and the browser-mode build does carry the marker,
+  # the positive control that keeps the first check from passing vacuously. Only after a
+  # successful build, so it never scans a stale `dist/renderer`.
+  if [ "$build_status" -eq 0 ]; then
+    node scripts/check-fixture-marker.mjs dist/renderer
+    marker_status=$?
+    if [ "$status" -eq 0 ]; then status=$marker_status; fi
+
+    npm run build:browser
+    browser_status=$?
+    if [ "$status" -eq 0 ]; then status=$browser_status; fi
+    if [ "$browser_status" -eq 0 ]; then
+      node scripts/check-fixture-marker.mjs --expect-present dist/browser
+      present_status=$?
+      if [ "$status" -eq 0 ]; then status=$present_status; fi
+    fi
+  fi
 fi
 
 # Exactly one verdict line, so no caller ever appends an exit-code probe to this script. That
