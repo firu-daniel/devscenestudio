@@ -22,10 +22,14 @@ const studioApi = {
   setVisible: () => {},
   getRunDetail: () =>
     Promise.resolve(
-      err({
-        code: RunDetailErrorCode.NotImplemented,
-        message: "getRunDetail is not implemented until Day 2.",
-      }),
+      Object.freeze(
+        err(
+          Object.freeze({
+            code: RunDetailErrorCode.NotImplemented,
+            message: "getRunDetail is not implemented until Day 2.",
+          }),
+        ),
+      ),
     ),
 } satisfies StudioApi;
 

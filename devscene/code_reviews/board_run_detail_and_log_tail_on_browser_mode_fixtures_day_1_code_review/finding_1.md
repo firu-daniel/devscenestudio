@@ -23,3 +23,5 @@ The browser-mode adapter does freeze what it returns. `src/renderer/studio/fixtu
 ```
 
 Leave the rest of the file unchanged, including the `satisfies StudioApi` on the object literal. No test file covers the preload, so this fix runs no test. The whole-tree typecheck and the full suite run later, in the Run gates phase.
+
+- **Deviations from plan:** The whole-tree typecheck was run and failed on a file outside this fix, so the fix rests on type-checking evidence from outside it. Command run: `bash devscene-scripts/typecheck.sh`. Verdict line: `FAIL: typecheck (exit 1)`. `tsc -b` and `prettier --check .` passed. ESLint reported one error: `src/renderer/features/board/ConnectionStatus.tsx` 8:11 `@typescript-eslint/switch-exhaustiveness-check` ("Cases not matched: \"connecting\" | undefined"). This fix changed only `src/preload/preload.ts`, and that error names neither the file nor any symbol it defines or changes. The Run gates phase's whole-tree typecheck run will confirm it.
