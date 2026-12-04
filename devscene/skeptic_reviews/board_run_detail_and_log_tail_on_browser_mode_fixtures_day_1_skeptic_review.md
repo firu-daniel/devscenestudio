@@ -23,7 +23,7 @@
 
 ## Phase 2 Readiness — Ordered Fix List
 
-1. [ ] **Finding 1** — Make `ConnectionStatus`'s `tone` switch exhaustive so `npm run check` passes _(layer: renderer)_
+1. [x] **Finding 1** — Make `ConnectionStatus`'s `tone` switch exhaustive so `npm run check` passes _(layer: renderer)_
 
 ---
 

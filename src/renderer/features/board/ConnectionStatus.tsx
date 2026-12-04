@@ -11,7 +11,8 @@ function tone(state: ConnectionState | undefined): string {
     case ConnectionState.Reconnecting:
     case ConnectionState.Stale:
       return "bg-amber-500";
-    default:
+    case ConnectionState.Connecting:
+    case undefined:
       return "bg-gray-400";
   }
 }
