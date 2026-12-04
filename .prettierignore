@@ -18,3 +18,5 @@ devscene-scripts/
 devscene.config.json
 githooks/
 .github/workflows/devscene-*.yml
+/.*
+!/.github/

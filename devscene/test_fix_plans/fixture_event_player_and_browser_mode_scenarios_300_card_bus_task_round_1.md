@@ -12,7 +12,7 @@
 
 This list is the **single source of truth** for the fix loop; `[ ]` markers anywhere else in this plan, including the per-finding files, are informational only.
 
-1. [ ] **Finding 1** — Exclude root dot-paths except `.github/` from the Prettier check in `.prettierignore`. _(layer: general)_
+1. [x] **Finding 1** — Exclude root dot-paths except `.github/` from the Prettier check in `.prettierignore`. _(layer: general)_
 
 ## Must Fix
 
