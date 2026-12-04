@@ -57,6 +57,13 @@ fi
 npm run check "$@"
 status=$?
 
+# Prettier's check runs here too, so this gate covers all three commands CI's `checks` job runs
+# (`.github/workflows/checks.yml`); the harness has no gate of its own for formatting. It runs
+# even after a failing check, so one log reports both, and it takes none of the caller's arguments.
+npm run format
+format_status=$?
+if [ "$status" -eq 0 ]; then status=$format_status; fi
+
 # Exactly one verdict line, so no caller ever appends an exit-code probe to this script. That
 # compound form is what an unattended run's permission mode refuses.
 if [ "$status" -eq 0 ]; then
