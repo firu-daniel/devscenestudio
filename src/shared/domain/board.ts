@@ -18,7 +18,9 @@ export const BOARD_COLUMNS: readonly BoardColumnSpec[] = Object.freeze([
   Object.freeze({ id: BoardColumn.Done, title: "Done" }),
 ]);
 
-export type BoardItemId = `run:${string}` | `issue:${number}`;
+export type BoardItemId =
+  | `${typeof BoardItemKind.Run}:${string}`
+  | `${typeof BoardItemKind.Issue}:${number}`;
 
 export type BoardItemRef =
   | { readonly kind: typeof BoardItemKind.Run; readonly branch: string }

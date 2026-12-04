@@ -13,3 +13,5 @@ export type BoardItemId =
 ```
 
 `BoardItemKind` is already imported as a value in this file, so no import changes. The resulting type is identical. The fix edits no test file, so it runs no test. The full suite runs later, in the Run gates phase.
+
+- **Deviations from plan:** Evidence downgrade on the whole-tree typecheck. Ran `bash devscene-scripts/typecheck.sh` from the checkout root; verdict line `FAIL: typecheck (exit 1)`. `tsc -b` passed and `prettier --check .` passed; the one failing check is `eslint . --max-warnings 0` → `src/renderer/features/board/ConnectionStatus.tsx` 8:11 `@typescript-eslint/switch-exhaustiveness-check` ("Cases not matched: \"connecting\" | undefined"). It lies outside this change: the file is in `src/renderer`, not edited here, and the rule names connection-status values, not `BoardItemId` or `BoardItemKind`. The Run gates phase's whole-tree typecheck run verifies it.

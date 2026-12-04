@@ -19,7 +19,7 @@ Pass 0's grep half found only `as RepoId` casts. `src/shared/domain/repo.ts` san
 ## Phase 2 Readiness — Ordered Fix List
 
 1. [x] **Finding 2** — Correct the fixture adapter's header comment: `getRunDetail` answers from the scenario's snapshot updated by delivered events. _(layer: renderer)_
-2. [ ] **Finding 3** — Derive `BoardItemId`'s template-literal type from `BoardItemKind` instead of restating `run` / `issue`. _(layer: shared)_
+2. [x] **Finding 3** — Derive `BoardItemId`'s template-literal type from `BoardItemKind` instead of restating `run` / `issue`. _(layer: shared)_
 3. [ ] **Finding 1** — Freeze the `Result` and error object the preload's `getRunDetail` stub resolves. _(layer: general)_
 
 ---
