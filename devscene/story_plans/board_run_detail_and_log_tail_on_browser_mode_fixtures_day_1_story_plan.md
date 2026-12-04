@@ -43,6 +43,6 @@ Each entry resolves 1:1 to `devscene/task_plans/board_run_detail_and_log_tail_on
 11. [x] **Task 11** — Run detail: `runDetailPath`, `useRunDetail`, `RunDetailScreen`, `RunDetailRoute`, `ExternalLink` _(layer: renderer)_ _(points: 20)_
 12. [x] **Task 12** — Board cards and column: `BoardCard`, `RunCard`, `IssueCard`, `BoardColumn` _(layer: renderer)_ _(points: 20)_
 13. [x] **Task 13** — `BoardScreen` with the connection indicator and the `board-populated` mark _(layer: renderer)_ _(points: 15)_
-14. [ ] **Task 14** — Hash routes, the new `App` with providers and versions footer, and the composition root _(layer: renderer)_ _(points: 20)_
+14. [x] **Task 14** — Hash routes, the new `App` with providers and versions footer, and the composition root _(layer: renderer)_ _(points: 20)_
 15. [ ] **Task 15** — `busyBoard` component test: 300 cards, one timed move, two column lists change identity _(layer: renderer)_ _(points: 15)_
 16. [ ] **Task 16** — Preload: `getRunDetail` stub returning `err` until Day 2 _(layer: general)_ _(points: 5)_
