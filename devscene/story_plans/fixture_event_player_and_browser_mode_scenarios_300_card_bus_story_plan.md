@@ -76,5 +76,5 @@ Every type in this shape is derived from the contract's `RunsEvent`, `IssuesEven
 
 Each entry resolves 1:1 to `devscene/task_plans/fixture_event_player_and_browser_mode_scenarios_300_card_bus/task_<K>_plan.md`. The list is ordered bottom-up by ship sequence.
 
-1. [ ] **Task 1** — Declare the `Scenario` timeline types and the four browser-mode scenarios (`busyBoard` with 300 deterministic cards as the default, `empty`, `parkedRun`, `reconnecting`) _(layer: renderer)_ _(points: 20)_
+1. [x] **Task 1** — Declare the `Scenario` timeline types and the four browser-mode scenarios (`busyBoard` with 300 deterministic cards as the default, `empty`, `parkedRun`, `reconnecting`) _(layer: renderer)_ _(points: 20)_
 2. [ ] **Task 2** — Play scenarios in `createFixtureStudio`: async `snapshot` on subscribe, timed events through `setTimeout`, `?speed=0`, timers cleared on unsubscribe _(layer: renderer)_ _(points: 15)_
