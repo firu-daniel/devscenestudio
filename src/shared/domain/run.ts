@@ -25,6 +25,9 @@ export interface Run {
   readonly updatedAt: string;
   readonly openQuestions: number;
   readonly pr: RunPullRequest | null;
+  // The Issue the run was started from; `null` for a free-text prompt. The harness does not report
+  // it yet (07 §6 asks for it); this type does not wait for that.
+  readonly issue: number | null;
 }
 
 // No `default`: a phase added without a column fails `tsc -b` and `switch-exhaustiveness-check`.
