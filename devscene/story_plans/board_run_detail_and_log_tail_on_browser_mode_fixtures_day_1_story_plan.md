@@ -31,7 +31,7 @@ Owed by the owner after the run, not a harness gate: the browser-mode walk-throu
 Each entry resolves 1:1 to `devscene/task_plans/board_run_detail_and_log_tail_on_browser_mode_fixtures_day_1/task_<K>_plan.md`. Ordered bottom-up by ship sequence in the configured layer order, the catch-all layer last.
 
 1. [x] **Task 1** — `Result`, `Run.issue`, `RunDetail` and `StudioApi.getRunDetail` _(layer: shared)_ _(points: 15)_
-2. [ ] **Task 2** — `LogRing<T>`: the fixed-capacity, seq-keyed log ring _(layer: shared)_ _(points: 15)_
+2. [x] **Task 2** — `LogRing<T>`: the fixed-capacity, seq-keyed log ring _(layer: shared)_ _(points: 15)_
 3. [ ] **Task 3** — `BOARD_COLUMNS`, board item ids and the placement function `placeBoardItems` _(layer: shared)_ _(points: 15)_
 4. [ ] **Task 4** — Fixture scenarios: `Run.issue` everywhere, `busyBoard` as 300 cards of runs and open Issues _(layer: renderer)_ _(points: 15)_
 5. [ ] **Task 5** — Fixture adapter answers `getRunDetail` asynchronously and exports its repo _(layer: renderer)_ _(points: 15)_

@@ -30,3 +30,7 @@
 
 - `src/shared/domain/__tests__/log-ring.test.ts` passes.
 - `log-ring.ts` imports nothing and references no runtime global beyond ES2024 (`.claude/context/shared.md` `## Done`, review bar).
+
+**Deviations from plan:**
+
+- Evidence downgrade, whole-tree typecheck. `bash devscene-scripts/typecheck.sh` (the configured `commands.typecheck`) ended `FAIL: typecheck (exit 2)`. Every failure is `tsc -b`, none in a file this unit touched: TS1360 in `src/preload/preload.ts` and TS2345/TS2741 in `src/renderer/__tests__/App.test.tsx`, `src/renderer/studio/__tests__/ipc.test.ts`, `src/renderer/studio/__tests__/studio.test.ts`, `src/renderer/studio/fixture.ts` (missing `getRunDetail` on `StudioApi`), plus TS2741 in `src/renderer/studio/fixtures/busy-board.ts`, `parked-run.ts`, `reconnecting.ts` (missing `Run.issue`). All of them come from Task 1's contract change (commit `b52fa59`), the accepted red until the implementers' follow-up tasks land. No error names `src/shared`, so `tsc -b` compiled `log-ring.ts` under the layer's `lib: ["ES2024"]` / `types: []` without error. ESLint did not run because `tsc -b && eslint` short-circuits, so the lint check on the two new files rests on reading them. The `prettier --check .` step of the same script passed. The Run gates phase's whole-tree typecheck run verifies this.
