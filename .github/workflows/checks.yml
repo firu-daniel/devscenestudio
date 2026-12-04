@@ -1,9 +1,17 @@
 # Type check, lint, unit/component tests and formatting on every PR (07 §4.1 step 11,
 # `checks` job). The same `npm run check` / `vitest run` lines are the harness gate commands.
+# The job also builds both renderer modes and runs the fixture-marker check: no fixture
+# code in the Electron renderer, and the marker present in browser mode as the positive
+# control (07 §2 row 14).
 name: Checks
 
 on:
   pull_request:
+    # ready_for_review too: a harness run opens its PR as a draft and marks it
+    # ready with DEVSCENE_GIT_TOKEN, the one event that runs CI on its final
+    # code without an approval click. A draft PR runs no job (the `if:` below):
+    # CI runs once the PR is ready, then on every push while it stays ready.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [dev, main]
   workflow_dispatch:
@@ -17,6 +25,7 @@ concurrency:
 
 jobs:
   checks:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -39,5 +48,13 @@ jobs:
         run: npm run check
       - name: Unit and component tests
         run: npm test
+      - name: Electron build
+        run: npm run build
+      - name: No fixture code in the Electron renderer
+        run: node scripts/check-fixture-marker.mjs dist/renderer
+      - name: Browser-mode build
+        run: npm run build:browser
+      - name: Fixture marker present in browser mode (positive control)
+        run: node scripts/check-fixture-marker.mjs --expect-present dist/browser
       - name: Formatting
         run: npm run format

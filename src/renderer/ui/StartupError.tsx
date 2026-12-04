@@ -1,5 +1,5 @@
 // Shown when the StudioApi adapter can't be created: a failed preload in Electron, or an
-// unknown `?scenario=` in browser mode.
+// unknown `?scenario=` or unsupported `?speed=` in browser mode.
 export function StartupError({ message }: { message: string }) {
   return (
     <main className="grid min-h-screen place-items-center p-8">
