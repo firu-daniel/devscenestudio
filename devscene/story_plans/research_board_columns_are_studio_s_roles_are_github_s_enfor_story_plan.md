@@ -26,7 +26,7 @@ No test, typecheck or format run is asked of either task: neither touches a file
 Each entry resolves 1:1 to `devscene/task_plans/research_board_columns_are_studio_s_roles_are_github_s_enfor/task_<K>_plan.md`. Ordered bottom-up by ship sequence, with the catch-all layer last (both tasks are catch-all; Task 2 follows Task 1 because it points at the row Task 1 creates).
 
 1. [x] **Task 1** — Record column, role and permission ownership in 07: §2 row 26, three §6 harness asks, one §7 deferral _(layer: general)_ _(points: 15)_
-2. [ ] **Task 2** — Add a dated note under product 05's "Status → board column" line pointing at 07 §2 row 26 _(layer: general)_ _(points: 5)_
+2. [x] **Task 2** — Add a dated note under product 05's "Status → board column" line pointing at 07 §2 row 26 _(layer: general)_ _(points: 5)_
 
 ## Scope register
 
