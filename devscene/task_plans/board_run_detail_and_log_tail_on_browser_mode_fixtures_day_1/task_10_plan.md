@@ -40,3 +40,15 @@
 
 - `src/renderer/features/log-tail/__tests__/LogTail.test.tsx` passes.
 - `LogTail.tsx` contains no `dangerouslySetInnerHTML`, `innerHTML` or ANSI handling, and imports no `studio/` module other than through `useLogTail`.
+
+**Deviations from plan:**
+
+- The test's per-element layout stubs go beyond `scrollTop` and `scrollHeight`: jsdom has no `Element.scrollTo`, so TanStack Virtual's `scrollToIndex` writes nothing. On the one `log-tail` element, the test also defines `clientHeight` (480) and a `scrollTo` that sets `scrollTop` and dispatches `scroll`, each with a configurable `Object.defineProperty`. `tests/setup-dom.ts` is unchanged.
+- `LogTail.tsx` carries `// eslint-disable-next-line react-hooks/incompatible-library` on the `useVirtualizer` call. eslint-plugin-react-hooks 7.1.1 lists `useVirtualizer` as an incompatible library, and that warning would fail `--max-warnings 0`.
+- Evidence downgrade, ESLint: this session refused the ESLint run (`npx eslint …` and `npm run lint`, both denied). `bash devscene-scripts/typecheck.sh` runs `tsc -b && eslint …`, and its `tsc -b` failed first, so ESLint never ran. Neither the disable directive nor any other rule was checked against these two files. The Run gates phase's `npm run check` will check them.
+- Evidence downgrade, whole-tree typecheck: `bash devscene-scripts/typecheck.sh` printed `FAIL: typecheck (exit 2)`. The cause is two `tsc -b` errors, and both are outside this unit's change:
+  - `src/preload/preload.ts` TS1360: `getRunDetail` is missing from the preload's `StudioApi` literal.
+  - `src/renderer/__tests__/App.test.tsx` TS2345: `getRunDetail` is missing from that test's fake.
+  - Both come from the new `getRunDetail` verb, which leaves the whole tree red until every implementer of `StudioApi` has it (`.claude/context/conventions.md` `## Cross-layer flow`). This unit touches neither file.
+  - Prettier, which the same script runs, passed (`All matched files use Prettier code style!`).
+  - The Run gates phase's whole-tree typecheck run will check these.

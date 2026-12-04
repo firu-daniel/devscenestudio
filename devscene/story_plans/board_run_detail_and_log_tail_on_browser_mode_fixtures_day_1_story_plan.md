@@ -39,7 +39,7 @@ Each entry resolves 1:1 to `devscene/task_plans/board_run_detail_and_log_tail_on
 7. [x] **Task 7** — One `QueryClient` with 03's defaults and the `runDetail` invalidation bridge _(layer: renderer)_ _(points: 10)_
 8. [x] **Task 8** — Board hooks: `BoardStoreContext`, `useBoardLive`, `useColumn`, `useBoardItem`, `useConnectionStatus`, `useBoardPopulated` _(layer: renderer)_ _(points: 20)_
 9. [x] **Task 9** — `useLogTail` with per-frame rendering, and the renderer perf hooks on `window.__perf` _(layer: renderer)_ _(points: 20)_
-10. [ ] **Task 10** — `LogTail` component: virtualised 16 px rows, follow toggle, `skipped` markers _(layer: renderer)_ _(points: 20)_
+10. [x] **Task 10** — `LogTail` component: virtualised 16 px rows, follow toggle, `skipped` markers _(layer: renderer)_ _(points: 20)_
 11. [ ] **Task 11** — Run detail: `runDetailPath`, `useRunDetail`, `RunDetailScreen`, `RunDetailRoute`, `ExternalLink` _(layer: renderer)_ _(points: 20)_
 12. [ ] **Task 12** — Board cards and column: `BoardCard`, `RunCard`, `IssueCard`, `BoardColumn` _(layer: renderer)_ _(points: 20)_
 13. [ ] **Task 13** — `BoardScreen` with the connection indicator and the `board-populated` mark _(layer: renderer)_ _(points: 15)_
