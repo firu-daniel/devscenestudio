@@ -46,3 +46,8 @@
 
 - `src/renderer/state/__tests__/board-hooks.test.tsx` passes.
 - No file here imports `studio/ipc` or `studio/fixture*`: `StudioApi` is reached only through `getStudio()` (`.claude/context/conventions.md` `## Cross-layer flow`).
+
+**Deviations from plan:**
+
+- Whole-tree typecheck failed outside this unit's change (evidence downgrade). Command as run: `bash devscene-scripts/typecheck.sh`; verdict line `FAIL: typecheck (exit 2)`. Failing checks: `tsc -b` TS1360 in `src/preload/preload.ts` (the preload's `StudioApi` literal lacks `getRunDetail`) and TS2345 in `src/renderer/__tests__/App.test.tsx` (its fake `StudioApi` lacks `getRunDetail`). Both stem from the `getRunDetail` verb added to the contract by an earlier task; neither file is touched by this unit, and conventions `## Cross-layer flow` accepts the red tree until the last implementer of the verb lands. Prettier's check in the same run passed (`All matched files use Prettier code style!`). Because `npm run check` chains `tsc -b && eslint`, ESLint did not run; a separate `npm run lint` call was refused by the permission mode, so this unit's lint cleanliness rests on reading, not execution. The Run gates phase's whole-tree `bash devscene-scripts/typecheck.sh` run verifies both.
+- `useBoardItem` selects the run and the Issue in two `useStore` calls (each yields a stable entity reference or `undefined`) and memoises the `BoardItem` on both, rather than one selector over a `Run | Issue` union, so no cast is needed; behaviour is as specified. `useConnectionStatus` returns `BoardState["connection"]`.
