@@ -35,6 +35,6 @@ One `eslint.config.js` property shapes Task 2. When several blocks set the same 
 
 Each entry resolves 1:1 to a self-contained `devscene/task_plans/renderer_guards_window_studio_lint_ban_no_fixture_code_in_th/task_<K>_plan.md` file. Entries are ordered bottom-up by ship sequence, with the catch-all layer last.
 
-1. [ ] **Task 1** — Add `FIXTURE_MARKER` to the fixture adapter and keep it live in the browser bundle _(layer: renderer)_ _(points: 8)_
+1. [x] **Task 1** — Add `FIXTURE_MARKER` to the fixture adapter and keep it live in the browser bundle _(layer: renderer)_ _(points: 8)_
 2. [ ] **Task 2** — Ban `window.studio` reads in the renderer outside `studio/ipc.ts` in `eslint.config.js` _(layer: general)_ _(points: 10)_
 3. [ ] **Task 3** — Add the fixture-marker build check, its `devscene-scripts` wrapper, and the CI `checks` steps _(layer: general)_ _(points: 15)_

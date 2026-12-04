@@ -11,6 +11,12 @@ import type { LiveTrack, Timed } from "./fixtures";
 // asynchronously, then the timed events through `setTimeout`; `?speed=0` sends every timed
 // event at once (07 §4.1 step 4; 06 §6 "Timed events"); unsubscribe clears the timers.
 
+// The fixture marker. scripts/check-fixture-marker.mjs searches build output for this same
+// literal: dist/browser must contain it and dist/renderer (Electron) must not (07 §2 row 14,
+// §4.2 step 10). Changing the literal means changing that script too. The thrown messages
+// below use it so it stays reachable from createFixtureStudio and survives minification.
+export const FIXTURE_MARKER = "studio-browser-fixture";
+
 interface Step<T> {
   readonly delay: number;
   readonly value: T;
@@ -55,7 +61,7 @@ function parseSpeedZero(params: URLSearchParams): boolean {
     return true;
   }
   throw new Error(
-    `Unsupported speed "${speed}". Use ?speed=0, or omit it for real time.`,
+    `${FIXTURE_MARKER}: Unsupported speed "${speed}". Use ?speed=0, or omit it for real time.`,
   );
 }
 
@@ -64,7 +70,9 @@ export function createFixtureStudio(search: string): StudioApi {
   const name = params.get("scenario") ?? DEFAULT_SCENARIO;
   if (!Object.hasOwn(scenarios, name)) {
     const known = Object.keys(scenarios).join(", ");
-    throw new Error(`Unknown scenario "${name}". Known scenarios: ${known}.`);
+    throw new Error(
+      `${FIXTURE_MARKER}: Unknown scenario "${name}". Known scenarios: ${known}.`,
+    );
   }
   const scenario = scenarios[name]!;
   const speedZero = parseSpeedZero(params);
