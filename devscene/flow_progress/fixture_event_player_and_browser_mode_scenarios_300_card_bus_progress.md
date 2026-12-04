@@ -11,7 +11,7 @@ Source: devscene/task_prompts/fixture_event_player_and_browser_mode_scenarios_30
   - screened: devscene/task_prompts/fixture_event_player_and_browser_mode_scenarios_300_card_bus_task_prompt.md sha256=86f23dc30da20c9118b91f679f0c69f112943ce34c8f29eb5a9f4ae4e7fba04c
 - [x] P1. Task plan converged (business_parity + architecture + task-plan-reviewer all PASS)
 - [-] P2. UI-test plan converged (ui-tests-plan-reviewer PASS) — or no_ui
-- [ ] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
+- [x] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
 
 ## Implementation
 - [ ] A.      Tasks implemented (story-index readiness all [x])
