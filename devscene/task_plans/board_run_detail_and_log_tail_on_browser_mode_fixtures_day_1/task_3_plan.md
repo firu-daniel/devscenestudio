@@ -45,3 +45,9 @@
 
 - `src/shared/domain/__tests__/board.test.ts` passes.
 - `git grep -n '"To Do"\|"In Progress"' -- src` hits only `src/shared/domain/board.ts` and its test.
+
+**Deviations from plan:**
+
+- `BoardColumnSpec` and `BoardItemRef` are exported (the plan wrote them unexported); Task 13's `BoardScreen` and Task 6's board store consume them. Each `BOARD_COLUMNS` entry is frozen as well as the array.
+- Grep verification run as `git grep -n --untracked '"To Do"\|"In Progress"' -- src`, since the new files are untracked until commit; hits only `src/shared/domain/board.ts` and `src/shared/domain/__tests__/board.test.ts`.
+- Evidence downgrade, whole-tree typecheck: `bash devscene-scripts/typecheck.sh` ended `FAIL: typecheck (exit 2)`. `tsc -b` failed in `src/preload/preload.ts`, `src/renderer/__tests__/App.test.tsx`, `src/renderer/studio/__tests__/ipc.test.ts`, `src/renderer/studio/__tests__/studio.test.ts`, `src/renderer/studio/fixture.ts` (TS1360/TS2345/TS2741: `getRunDetail` missing from `StudioApi` implementers) and `src/renderer/studio/fixtures/{busy-board,parked-run,reconnecting}.ts` (TS2741: `Run.issue` missing). All stem from Task 1's contract and `Run` changes (accepted red per `.claude/context/conventions.md` "Creation order for a new verb"), outside this unit's files; no error is under `src/shared`. Because `tsc -b` failed, the script's `eslint . --max-warnings 0` step did not run, so lint of this unit's three files is unverified; `prettier --check .` passed. The Run gates phase's whole-tree typecheck run verifies both.
