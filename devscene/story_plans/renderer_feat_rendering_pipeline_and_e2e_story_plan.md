@@ -28,7 +28,7 @@ Each entry resolves 1:1 to `devscene/task_plans/renderer_feat_rendering_pipeline
 
 1. [x] **Task 1** — Add `IssueDetail` (an `Issue` plus its markdown `body`) as `RunDetail.issue`, and the `AnsiColor` enumeration _(layer: shared)_ _(points: 10)_
 2. [x] **Task 2** — Set the `CSP` constant to the 05 §4 value with Trusted Types _(layer: main)_ _(points: 5)_
-3. [ ] **Task 3** — Build the one HTML path: `policy.ts` (`studio-purify` + `studio-html`) and `SafeMarkdown.tsx` _(layer: renderer)_ _(points: 20)_
+3. [x] **Task 3** — Build the one HTML path: `policy.ts` (`studio-purify` + `studio-html`) and `SafeMarkdown.tsx` _(layer: renderer)_ _(points: 20)_
 4. [ ] **Task 4** — Add the pure ANSI parser `ansi.ts` with its closed class palette _(layer: renderer)_ _(points: 15)_
 5. [ ] **Task 5** — Write the 50-string XSS corpus and its positive controls, checked through both sinks in jsdom _(layer: renderer)_ _(points: 15)_
 6. [ ] **Task 6** — Give browser-mode scenarios Issue bodies, ANSI-coloured log lines and the `xssCorpus` scenario, and answer `getRunDetail` with `IssueDetail` _(layer: renderer)_ _(points: 20)_
