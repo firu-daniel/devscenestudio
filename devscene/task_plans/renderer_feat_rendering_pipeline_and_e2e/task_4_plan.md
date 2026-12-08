@@ -56,3 +56,8 @@
 - `bash devscene-scripts/test.sh src/renderer/markdown/__tests__/ansi.test.ts` passes.
 - `src/renderer/markdown/ansi.ts` contains no `style`, no `innerHTML` and no `#`-hex or `rgb(` literal. Colour values live only in `styles.css`.
 - `bash devscene-scripts/typecheck.sh` reports no error in this task's files. Errors naming only `src/renderer/studio/fixture.ts` or `RunDetailScreen.test.tsx` are Task 1's accepted red window.
+
+**Deviations from plan:**
+
+- SGR `58` (underline colour) consumes its `5;n` / `2;r;g;b` form like `38` / `48`, so its arguments are never misread as codes (`58;5;31` would otherwise set red). A CSI whose parameters hold anything but digits and `;` (private `?` prefix, `:` sub-parameters) or carries intermediate bytes is dropped, not applied as SGR. A byte outside the CSI grammar ends the sequence and scanning resumes at that byte.
+- Evidence downgrade, whole-tree typecheck: `bash devscene-scripts/typecheck.sh` ended `FAIL: typecheck (exit 1)`. `tsc -b` failed on `src/renderer/features/run-detail/__tests__/RunDetailScreen.test.tsx` (TS2322) and `src/renderer/studio/fixture.ts` (TS2345), both `Issue` not assignable to `IssueDetail` — Task 1's accepted red window, outside this unit's files. Because `tsc -b` failed, the chained `eslint . --max-warnings 0` did not run, so lint on `ansi.ts` / `ansi.test.ts` is unverified; `prettier --check .` ran and passed. The Run gates phase's whole-tree typecheck run verifies both.
