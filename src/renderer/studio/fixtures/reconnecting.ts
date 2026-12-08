@@ -19,6 +19,7 @@ const runs: Run[] = [
     updatedAt: isoMinutesBefore(15),
     openQuestions: 0,
     pr: null,
+    issue: null,
   },
   {
     repo: FIXTURE_REPO,
@@ -27,6 +28,7 @@ const runs: Run[] = [
     updatedAt: isoMinutesBefore(3),
     openQuestions: 0,
     pr: null,
+    issue: null,
   },
   {
     repo: FIXTURE_REPO,
@@ -35,6 +37,7 @@ const runs: Run[] = [
     updatedAt: isoMinutesBefore(45),
     openQuestions: 0,
     pr: { number: 950, url: pullUrl(950), merged: false },
+    issue: null,
   },
 ];
 
