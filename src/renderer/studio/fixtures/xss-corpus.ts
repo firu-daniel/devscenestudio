@@ -11,9 +11,9 @@ import {
 import type { Scenario, Timed } from "./index";
 import { XSS_CONTROLS, XSS_CORPUS, xssCorpusBranch } from "./xss-corpus-rows";
 
-// The 05 §7 corpus scenario, played by Task 10's Playwright spec: one run per corpus row and
-// control, whose payload is both its linked Issue's body and its one log line, so every payload
-// crosses both sinks.
+// The 05 §7 corpus scenario, played by tests/e2e/browser/xss-corpus.spec.ts: one run per corpus
+// row and control, whose payload is both its linked Issue's body and its one log line, so every
+// payload crosses both sinks.
 
 const ISSUE_BASE = 5000;
 

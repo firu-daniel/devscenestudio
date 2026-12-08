@@ -143,8 +143,8 @@ for (const run of cards) {
   });
 }
 
-// The logged run's Issue body must carry a `strong`, an `https:` link and inline `code`: Task 9's
-// Playwright spec asserts all three.
+// The logged run's Issue body must carry a `strong`, an `https:` link and inline `code`:
+// tests/e2e/browser/screens.spec.ts asserts all three.
 function issueBody(n: number): string {
   return [
     `## Fixture Issue ${n}`,

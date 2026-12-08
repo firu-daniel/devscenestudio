@@ -45,7 +45,7 @@ One finding remains.
 
 Each entry resolves to `devscene/code_reviews/renderer_feat_rendering_pipeline_and_e2e_code_review/finding_<K>.md` through its `**Finding K**` reference.
 
-1. [ ] **Finding 1** — Replace the "Task 9's" / "Task 10's" references in two fixture comments with the spec file paths _(layer: renderer)_
+1. [x] **Finding 1** — Replace the "Task 9's" / "Task 10's" references in two fixture comments with the spec file paths _(layer: renderer)_
 
 ---
 

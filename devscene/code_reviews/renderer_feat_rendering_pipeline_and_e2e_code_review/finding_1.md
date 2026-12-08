@@ -27,3 +27,6 @@ to
 ```
 
 Then re-wrap that comment paragraph to the file's line width if Prettier asks for it. Prettier leaves comment text alone, so the re-wrap is manual and optional. This fix changes no test file, so it runs no test.
+
+**Deviations from plan:**
+- Evidence downgrade: whole-tree typecheck `bash devscene-scripts/typecheck.sh` (configured `commands.typecheck`) ended `FAIL: typecheck (exit 1)`. `tsc -b` and `prettier --check .` passed. The one failing check was `eslint . --max-warnings 0`: `src/renderer/studio/fixtures/__tests__/xss-corpus-rows.test.ts` 82:23 `@typescript-eslint/no-base-to-string` on `renderMarkdown(payload)`. That is outside this change: this fix edits only comment text in `busy-board.ts` and `xss-corpus.ts` and does not touch that test file or anything it imports. The Run gates phase's whole-tree typecheck run will check it.
