@@ -42,3 +42,9 @@
 - `bash devscene-scripts/typecheck.sh` reports no error in `tests/e2e/browser/xss-corpus.spec.ts` (the `tests` project type-checks it and lint runs over it).
 - No unit runs this spec, because Playwright is outside the harness test gate. Its pass is the PR's CI `e2e` job, which runs it against the fully landed branch, Task 11's header included. The Done summary reports it that way.
 - `git grep -n "bypassCSP\|page.route" -- tests/e2e` matches nothing.
+
+**Deviations from plan:**
+
+- Evidence downgrade, whole-tree typecheck failed outside this unit's change. Command run as written: `bash devscene-scripts/typecheck.sh`. Verdict line: `FAIL: typecheck (exit 1)`. `tsc -b` passed (eslint ran after it), and `prettier --check .` reported "All matched files use Prettier code style!". The one failing check is ESLint `@typescript-eslint/no-base-to-string` at `src/renderer/studio/fixtures/__tests__/xss-corpus-rows.test.ts` 82:23 (`'renderMarkdown(payload)' may use Object's default stringification format`). That file belongs to the `renderer` layer (Task 5), and this unit neither created nor edited it. ESLint reported no problem in `tests/e2e/browser/xss-corpus.spec.ts`. The Run gates phase's whole-tree `<typecheck_cmd>` run verifies it.
+- The Playwright spec was not run. Playwright is outside the harness test gate, so its pass is the PR's CI `e2e` job (deferred to CI, as **Verification** states).
+- Controls are titled `control-markdown renders through SafeMarkdown` / `control-ansi renders through the log tail` and look up their ids in `XSS_CONTROLS` (a missing id throws). The header test also installs the guard and attaches its `collect()` record, so every test records. `testInfo` is taken via `test.info()`.
