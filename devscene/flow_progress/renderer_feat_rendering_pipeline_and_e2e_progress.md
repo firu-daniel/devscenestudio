@@ -11,7 +11,7 @@ Source: devscene/task_prompts/renderer_feat_rendering_pipeline_and_e2e_task_prom
   - screened: devscene/task_prompts/renderer_feat_rendering_pipeline_and_e2e_task_prompt.md sha256=2d518d007de72300c67f408b0cb391c587d94ef6405b6252205721eb99813b76
 - [x] P1. Task plan converged (business_parity + architecture + task-plan-reviewer all PASS)
 - [-] P2. UI-test plan converged (ui-tests-plan-reviewer PASS) — or no_ui
-- [ ] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
+- [x] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
 
 ## Implementation
 - [ ] A.      Tasks implemented (story-index readiness all [x])
