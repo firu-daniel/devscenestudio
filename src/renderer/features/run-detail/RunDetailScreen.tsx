@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { RepoId } from "../../../shared/domain/repo";
 import type { RunDetail } from "../../../shared/domain/run-detail";
+import { SafeMarkdown } from "../../markdown/SafeMarkdown";
 import { ExternalLink } from "../../ui/ExternalLink";
 import { LogTail } from "../log-tail/LogTail";
 import { BOARD_PATH } from "./paths";
@@ -71,6 +72,19 @@ function RunDetailBody({
           )}
         </dd>
       </dl>
+      {issue && (
+        <section
+          data-testid="run-detail-issue-body"
+          className="flex flex-col gap-1"
+        >
+          <h2 className="text-lg font-semibold">Issue description</h2>
+          {issue.body.trim() === "" ? (
+            <p data-testid="run-detail-issue-body-empty">No description.</p>
+          ) : (
+            <SafeMarkdown markdown={issue.body} />
+          )}
+        </section>
+      )}
       <LogTail repo={repo} branch={branch} />
     </section>
   );
