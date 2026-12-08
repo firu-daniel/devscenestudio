@@ -1,17 +1,17 @@
 // A run's live log as plain text (07 §4.1 step 6, §3.5 "Log tail"): virtualised fixed-height rows
 // keyed by the wire `seq`, a follow toggle, and visible `skipped` markers. Lines are React text
-// nodes only; ANSI handling is out of scope.
+// nodes only: each row renders the spans parsed at ingest, styled solely by the closed ANSI class
+// palette (05 §1 row 3), never an inline style, a link or HTML.
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { LogLine } from "../../../shared/contract/studio-live";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import type { RepoId } from "../../../shared/domain/repo";
-import { useLogTail } from "../../state/use-log-tail";
+import { type TailLine, useLogTail } from "../../state/use-log-tail";
 
 const LOG_ROW_HEIGHT_PX = 16;
 const LOG_VIEWPORT_HEIGHT_PX = 480;
 const LOG_OVERSCAN_ROWS = 5;
 
-function LogRow({ line }: { line: LogLine }) {
+function LogRow({ line }: { line: TailLine }) {
   if ("skipped" in line) {
     return (
       <span data-testid="log-tail-skipped" className="italic opacity-60">
@@ -19,7 +19,19 @@ function LogRow({ line }: { line: LogLine }) {
       </span>
     );
   }
-  return <span data-testid="log-tail-row">{line.text}</span>;
+  return (
+    <span data-testid="log-tail-row">
+      {line.spans.map((span, i) =>
+        span.cls === "" ? (
+          <Fragment key={i}>{span.text}</Fragment>
+        ) : (
+          <span key={i} className={span.cls}>
+            {span.text}
+          </span>
+        ),
+      )}
+    </span>
+  );
 }
 
 export function LogTail({ repo, branch }: { repo: RepoId; branch: string }) {

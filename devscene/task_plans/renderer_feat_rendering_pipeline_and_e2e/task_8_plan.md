@@ -36,3 +36,5 @@
 - `bash devscene-scripts/test.sh src/renderer/state/__tests__/use-log-tail.test.ts` and `bash devscene-scripts/test.sh src/renderer/features/log-tail/__tests__/LogTail.test.tsx` pass.
 - `git diff --name-only HEAD` lists neither `src/shared/contract/studio-live.ts` nor `src/shared/domain/log-ring.ts`.
 - `bash devscene-scripts/typecheck.sh` reports no error in this task's files.
+
+**Deviations from plan:** `bash devscene-scripts/typecheck.sh` (`npm run check` = `tsc -b && eslint . --max-warnings 0`, then `prettier --check .`) printed `FAIL: typecheck (exit 1)`. `tsc -b` passed and Prettier reported "All matched files use Prettier code style!"; the one failing check is ESLint `@typescript-eslint/no-base-to-string` at `src/renderer/studio/fixtures/__tests__/xss-corpus-rows.test.ts` (`renderMarkdown(payload)` stringification). That file is not in this unit's change (`git diff --name-only HEAD` lists only `use-log-tail.ts`, `LogTail.tsx` and their two tests) and names no symbol this unit defined or changed, so the failure lies outside this change; the Run gates phase's whole-tree typecheck run verifies it.

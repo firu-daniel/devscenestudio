@@ -5,6 +5,7 @@ import type { LogLine } from "../../../../shared/contract/studio-live";
 import { RunDetailErrorCode } from "../../../../shared/domain/enums/runs/run-detail-error-codes";
 import type { RepoId } from "../../../../shared/domain/repo";
 import { err } from "../../../../shared/domain/result";
+import { isAnsiClassToken } from "../../../markdown/ansi";
 import { installStudio } from "../../../studio/studio";
 import { LogTail } from "../LogTail";
 
@@ -175,5 +176,81 @@ describe("LogTail", () => {
     expect(el.scrollTop).toBe(0);
     expect(screen.getByText("line 1")).toBeInTheDocument();
     expect(screen.queryByText("line 220")).not.toBeInTheDocument();
+  });
+
+  it("renders SGR as a closed-palette span followed by plain text", () => {
+    mount();
+    lines([{ seq: 1, text: "\u001b[1;32mok\u001b[0m done" }]);
+    frame();
+
+    const row = screen.getByTestId("log-tail-row");
+    const styled = row.querySelector("span.ansi-bold.ansi-fg-green");
+    expect(styled).not.toBeNull();
+    expect(styled?.textContent).toBe("ok");
+    expect(row.childNodes).toHaveLength(2);
+    expect(row.childNodes[0]).toBe(styled);
+    expect(row.childNodes[1]?.nodeType).toBe(Node.TEXT_NODE);
+    expect(row.childNodes[1]?.textContent).toBe(" done");
+  });
+
+  it("renders an OSC 8 hyperlink as its text, with no link", () => {
+    mount();
+    lines([
+      {
+        seq: 1,
+        text: "\u001b]8;;javascript:alert(1)\u0007click\u001b]8;;\u0007",
+      },
+    ]);
+    frame();
+
+    expect(screen.getByTestId("log-tail-row")).toHaveTextContent("click");
+    expect(screen.getByTestId("log-tail").querySelector("a")).toBeNull();
+  });
+
+  it("renders markup in a coloured line as text", () => {
+    mount();
+    const markup = "<img src=x onerror=alert(1)>";
+    lines([{ seq: 1, text: `\u001b[31m${markup}` }]);
+    frame();
+
+    const row = screen.getByTestId("log-tail-row");
+    expect(row.textContent).toBe(markup);
+    expect(screen.getByTestId("log-tail").querySelector("img")).toBeNull();
+  });
+
+  it("renders an OSC-only line as one empty row, not a skipped marker", () => {
+    mount();
+    lines([{ seq: 1, text: "\u001b]0;title\u0007" }]);
+    frame();
+
+    const rows = screen.getAllByTestId("log-tail-row");
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.childNodes).toHaveLength(0);
+    expect(screen.queryByTestId("log-tail-skipped")).toBeNull();
+  });
+
+  it("puts only closed-palette classes and no style inside a row", () => {
+    mount();
+    lines([
+      { seq: 1, text: "\u001b[1;32mok\u001b[0m done" },
+      { seq: 2, text: "\u001b[2;3;4;91;104mall\u001b[22;39mrest" },
+      { seq: 3, text: "\u001b[38;5;196mext\u001b[48;2;1;2;3mrgb" },
+      { seq: 4, text: "plain" },
+    ]);
+    frame();
+
+    const rows = screen.getAllByTestId("log-tail-row");
+    expect(rows).toHaveLength(4);
+    let tokens = 0;
+    for (const row of rows) {
+      for (const el of row.querySelectorAll("*")) {
+        expect(el.hasAttribute("style")).toBe(false);
+        for (const token of el.classList) {
+          expect(isAnsiClassToken(token)).toBe(true);
+          tokens += 1;
+        }
+      }
+    }
+    expect(tokens).toBeGreaterThan(0);
   });
 });

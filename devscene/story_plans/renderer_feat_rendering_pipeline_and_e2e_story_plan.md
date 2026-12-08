@@ -33,7 +33,7 @@ Each entry resolves 1:1 to `devscene/task_plans/renderer_feat_rendering_pipeline
 5. [x] **Task 5** — Write the 50-string XSS corpus and its positive controls, checked through both sinks in jsdom _(layer: renderer)_ _(points: 15)_
 6. [x] **Task 6** — Give browser-mode scenarios Issue bodies, ANSI-coloured log lines and the `xssCorpus` scenario, and answer `getRunDetail` with `IssueDetail` _(layer: renderer)_ _(points: 20)_
 7. [x] **Task 7** — Render the linked Issue's body through `SafeMarkdown` on the run detail screen, loaded as a lazy chunk _(layer: renderer)_ _(points: 15)_
-8. [ ] **Task 8** — Parse log lines to spans at ingest and render them as text nodes in the log tail _(layer: renderer)_ _(points: 15)_
+8. [x] **Task 8** — Parse log lines to spans at ingest and render them as text nodes in the log tail _(layer: renderer)_ _(points: 15)_
 9. [ ] **Task 9** — Playwright `browser` spec driving every screen, a timed card move and the perf hooks _(layer: tests)_ _(points: 15)_
 10. [ ] **Task 10** — Playwright XSS-corpus gate on `vite preview` under the CSP header _(layer: tests)_ _(points: 20)_
 11. [ ] **Task 11** — Serve `CSP` as a header from `vite preview` and a derived dev-only CSP from `vite serve` _(layer: general)_ _(points: 10)_
