@@ -15,6 +15,7 @@ import { columnOf } from "../../../../shared/domain/run";
 import { FIXTURE_REPO } from "../common";
 import type { Scenario, Timed } from "../index";
 import { DEFAULT_SCENARIO, scenarios } from "../index";
+import { XSS_CONTROLS, XSS_CORPUS, xssCorpusBranch } from "../xss-corpus-rows";
 
 type Upsert = Extract<
   RunsEvent,
@@ -51,12 +52,13 @@ function expectTimeline(events: readonly Timed<{ readonly kind: string }>[]) {
 }
 
 describe("scenario registry", () => {
-  it("lists the four scenarios in order and defaults to busyBoard", () => {
+  it("lists the five scenarios in order and defaults to busyBoard", () => {
     expect(Object.keys(scenarios)).toEqual([
       "busyBoard",
       "empty",
       "parkedRun",
       "reconnecting",
+      "xssCorpus",
     ]);
     expect(DEFAULT_SCENARIO).toBe("busyBoard");
   });
@@ -94,6 +96,13 @@ describe.each(Object.keys(scenarios))("scenario %s", (name) => {
     for (const run of s.runs.snapshot) expect(run.repo).toBe(FIXTURE_REPO);
     for (const issue of s.issues.snapshot) {
       expect(issue.repo).toBe(FIXTURE_REPO);
+    }
+  });
+
+  it("keys issueBodies by the numbers of its own snapshot Issues", () => {
+    const numbers = new Set(s.issues.snapshot.map((i) => String(i.number)));
+    for (const key of Object.keys(s.issueBodies)) {
+      expect(numbers.has(key)).toBe(true);
     }
   });
 });
@@ -149,6 +158,47 @@ describe("busyBoard", () => {
     expect(numbers.length).toBeGreaterThan(0);
     expect(new Set(numbers).size).toBe(numbers.length);
   });
+
+  it("gives every snapshot Issue a body", () => {
+    for (const issue of s.issues.snapshot) {
+      expect(Object.hasOwn(s.issueBodies, issue.number)).toBe(true);
+      expect(s.issueBodies[issue.number]).not.toBe("");
+    }
+  });
+
+  it("logs some lines in green SGR", () => {
+    const texts = Object.values(s.logs).flatMap((batches) =>
+      batches.flatMap((batch) =>
+        batch.value.flatMap((line) => ("text" in line ? [line.text] : [])),
+      ),
+    );
+    expect(texts.some((text) => text.includes("\u001b[32m"))).toBe(true);
+  });
+});
+
+describe("xssCorpus", () => {
+  const s = scenario("xssCorpus");
+  const rows = [...XSS_CORPUS, ...XSS_CONTROLS];
+
+  it("holds one run per corpus row and control", () => {
+    expect(s.runs.snapshot).toHaveLength(rows.length);
+    expect(s.runs.snapshot.map((r) => r.branch)).toEqual(
+      rows.map((row) => xssCorpusBranch(row.id)),
+    );
+  });
+
+  it.each(rows.map((row) => [row.id, row] as const))(
+    "plays row %s through the Issue body and one log line",
+    (_id, row) => {
+      const run = snapshotRun(s, xssCorpusBranch(row.id));
+      expect(run.issue).not.toBeNull();
+      expect(s.issues.snapshot.some((i) => i.number === run.issue)).toBe(true);
+      expect(s.issueBodies[run.issue!]).toBe(row.payload);
+      expect(s.logs[run.branch]).toEqual([
+        { at: 0, value: [{ seq: 1, text: row.payload }] },
+      ]);
+    },
+  );
 });
 
 describe("empty", () => {

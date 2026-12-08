@@ -2,7 +2,7 @@ import type { StudioApi } from "../../shared/contract/studio-api";
 import type { LiveEvent, Unsubscribe } from "../../shared/contract/studio-live";
 import { LiveEventKind } from "../../shared/domain/enums/live/live-event-kinds";
 import { RunDetailErrorCode } from "../../shared/domain/enums/runs/run-detail-error-codes";
-import type { Issue } from "../../shared/domain/issue";
+import type { Issue, IssueDetail } from "../../shared/domain/issue";
 import { err, ok } from "../../shared/domain/result";
 import type { Run } from "../../shared/domain/run";
 import { DEFAULT_SCENARIO, scenarios } from "./fixtures";
@@ -20,6 +20,7 @@ export { FIXTURE_REPO } from "./fixtures/common";
 // event at once (07 §4.1 step 4; 06 §6 "Timed events"); unsubscribe clears the timers.
 // getRunDetail answers on a later tick, like IPC, from the scenario's snapshot as updated by
 // every runs and Issues event this adapter has delivered since, so a delivered upsert wins.
+// The linked Issue's body comes from `scenario.issueBodies`, `""` when it has none.
 
 // The fixture marker. scripts/check-fixture-marker.mjs searches build output for this same
 // literal: dist/browser must contain it and dist/renderer (Electron) must not (07 §2 row 14,
@@ -134,6 +135,15 @@ export function createFixtureStudio(search: string): StudioApi {
     scenario.issues.snapshot.map((i) => [issueId(i), i]),
   );
 
+  const issueDetail = (n: number | null): IssueDetail | null => {
+    const issue = n === null ? undefined : issues.get(n);
+    if (issue === undefined) return null;
+    const body = Object.hasOwn(scenario.issueBodies, issue.number)
+      ? scenario.issueBodies[issue.number]!
+      : "";
+    return { ...issue, body };
+  };
+
   return {
     versions: Object.freeze({ ...scenario.versions }),
     onRunsUpdated: (repo, cb) =>
@@ -156,13 +166,7 @@ export function createFixtureStudio(search: string): StudioApi {
                     code: RunDetailErrorCode.NotFound,
                     message: `No run on branch "${branch}" in scenario "${name}".`,
                   })
-                : ok({
-                    run,
-                    issue:
-                      run.issue === null
-                        ? null
-                        : (issues.get(run.issue) ?? null),
-                  }),
+                : ok({ run, issue: issueDetail(run.issue) }),
             ),
           );
         }, 0);

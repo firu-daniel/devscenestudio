@@ -79,7 +79,12 @@ const APPEND_INTERVAL_MS = 500;
 function lines(firstSeq: number, count: number): LogLine[] {
   const batch: LogLine[] = [];
   for (let seq = firstSeq; seq < firstSeq + count; seq++) {
-    batch.push({ seq, text: `[${loggedBranch}] line ${seq}` });
+    // Every fifth line is green SGR, so the followed tail always shows coloured rows.
+    const text = `[${loggedBranch}] line ${seq}`;
+    batch.push({
+      seq,
+      text: seq % 5 === 0 ? `\u001b[32m${text}\u001b[0m` : text,
+    });
   }
   return batch;
 }
@@ -138,6 +143,24 @@ for (const run of cards) {
   });
 }
 
+// The logged run's Issue body must carry a `strong`, an `https:` link and inline `code`: Task 9's
+// Playwright spec asserts all three.
+function issueBody(n: number): string {
+  return [
+    `## Fixture Issue ${n}`,
+    "",
+    "- **Reproduce** on the fixture board",
+    "- Check the `log tail` follows new lines",
+    "",
+    `Tracked at [Issue ${n}](${issueUrl(n)}).`,
+  ].join("\n");
+}
+
+const issueBodies: Record<number, string> = {};
+for (const issue of issues) {
+  issueBodies[issue.number] = issueBody(issue.number);
+}
+
 export const busyBoard: Scenario = {
   versions: FIXTURE_VERSIONS,
   runs: {
@@ -158,4 +181,5 @@ export const busyBoard: Scenario = {
   },
   issues: { snapshot: issues, events: [] },
   logs: { [loggedBranch]: logBatches },
+  issueBodies,
 };
