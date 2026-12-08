@@ -37,7 +37,7 @@
 
 ## Phase 2 Readiness — Ordered Fix List
 
-1. [ ] **Finding 1** — Narrow `renderMarkdown`'s result with a `typeof` guard instead of `String(...)` in `xss-corpus-rows.test.ts`, so `eslint . --max-warnings 0` passes _(layer: renderer)_
+1. [x] **Finding 1** — Narrow `renderMarkdown`'s result with a `typeof` guard instead of `String(...)` in `xss-corpus-rows.test.ts`, so `eslint . --max-warnings 0` passes _(layer: renderer)_
 
 ---
 

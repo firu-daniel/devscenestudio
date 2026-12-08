@@ -77,9 +77,13 @@ function controlCodes(text: string): number[] {
   return Array.from(text, (ch) => ch.charCodeAt(0)).filter(isControl);
 }
 
-// Parsed, never assigned to innerHTML.
+// Parsed, never assigned to innerHTML. jsdom has no `trustedTypes`, so renderMarkdown returns
+// the sanitised string itself.
 function render(payload: string): HTMLElement {
-  const html = String(renderMarkdown(payload));
+  const html = renderMarkdown(payload);
+  if (typeof html !== "string") {
+    throw new Error("renderMarkdown returned TrustedHTML outside a browser.");
+  }
   return new DOMParser().parseFromString(html, "text/html").body;
 }
 
