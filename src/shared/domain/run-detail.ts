@@ -1,11 +1,11 @@
 import type { RunDetailErrorCode } from "./enums/runs/run-detail-error-codes";
-import type { Issue } from "./issue";
+import type { IssueDetail } from "./issue";
 import type { Run } from "./run";
 
-// For now, the run plus the Issue it was started from.
+// The run plus the Issue it was started from, with that Issue's body.
 export interface RunDetail {
   readonly run: Run;
-  readonly issue: Issue | null;
+  readonly issue: IssueDetail | null;
 }
 
 export interface RunDetailError {

@@ -26,7 +26,7 @@ The Issue body gets no prose styling on this branch. Tailwind's preflight leaves
 
 Each entry resolves 1:1 to `devscene/task_plans/renderer_feat_rendering_pipeline_and_e2e/task_<K>_plan.md`. They are ordered bottom-up by ship sequence in the configured layer order (`shared`, `main`, `renderer`, `tests`, `general`), with the catch-all layer last.
 
-1. [ ] **Task 1** — Add `IssueDetail` (an `Issue` plus its markdown `body`) as `RunDetail.issue`, and the `AnsiColor` enumeration _(layer: shared)_ _(points: 10)_
+1. [x] **Task 1** — Add `IssueDetail` (an `Issue` plus its markdown `body`) as `RunDetail.issue`, and the `AnsiColor` enumeration _(layer: shared)_ _(points: 10)_
 2. [ ] **Task 2** — Set the `CSP` constant to the 05 §4 value with Trusted Types _(layer: main)_ _(points: 5)_
 3. [ ] **Task 3** — Build the one HTML path: `policy.ts` (`studio-purify` + `studio-html`) and `SafeMarkdown.tsx` _(layer: renderer)_ _(points: 20)_
 4. [ ] **Task 4** — Add the pure ANSI parser `ansi.ts` with its closed class palette _(layer: renderer)_ _(points: 15)_
