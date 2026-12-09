@@ -64,3 +64,10 @@ The spec also provides the launch helper that Task 9 reuses.
 
 - `bash devscene-scripts/typecheck.sh` passes. Both files type-check under `tests/tsconfig.json`, and the `STUDIO_API_KEYS` exhaustiveness check compiles.
 - In CI, the PR's `e2e-electron` job runs this spec green. The harness gate does not run Playwright, so no gate result is claimed for it here.
+
+**Deviations from plan:**
+
+- `STUDIO_API_KEYS` is `Object.keys({...} satisfies Record<keyof StudioApi, true>).sort()`: the one literal is both the list and the compile-time check (a missing or an extra key fails `tsc -b`), so no separate, otherwise-unused assertion type or constant is needed for ESLint's `no-unused-vars`.
+- The window-open check compares `window.open(...) === null` inside the page and returns the boolean, because a returned `Window` would not serialise back through `page.evaluate`.
+- The navigation check also records main-frame `framenavigated` URLs and asserts none left `app://studio/index.html`, besides the URL check the plan names.
+- The spec was not run: Playwright is outside the harness test gate (`.claude/context/tests.md` `## Done`); the PR's `e2e-electron` CI job runs it. The `STUDIO_API_KEYS` exhaustiveness check rests on `satisfies Record<keyof StudioApi, true>` semantics plus the passing `tsc -b`; no mutation run removed a key to watch it fail.
