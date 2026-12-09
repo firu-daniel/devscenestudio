@@ -123,12 +123,16 @@ const mainImports = (...bans) => [
   },
 ];
 
+// Member forms too: an injected constructor (`new deps.BrowserWindow`) or a namespace
+// import (`electron.ipcMain`) would otherwise bypass the ban.
 const NEW_BROWSER_WINDOW = {
-  selector: "NewExpression[callee.name='BrowserWindow']",
+  selector:
+    "NewExpression[callee.name='BrowserWindow'], NewExpression[callee.property.name='BrowserWindow']",
   message: "new BrowserWindow only in src/main/window/.",
 };
 const IPC_MAIN = {
-  selector: "ImportSpecifier[imported.name='ipcMain']",
+  selector:
+    "ImportSpecifier[imported.name='ipcMain'], MemberExpression[property.name='ipcMain']",
   message:
     "ipcMain only in src/main/ipc/register.ts, and in main.ts, which injects it.",
 };
