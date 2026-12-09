@@ -97,3 +97,33 @@
 - **added:** `context_notes:`
 - **verbatim:** the same `context_notes:` line, byte for byte, as `[A · Task 2 · commit] → committer  (#4)` above
 - **why the agent could not derive it:** the clarification answer `devscene/clarifications/main_feat_hardened_window_and_app_protocol/answer_2.md` and the probe files' origin are outside the committer's read set
+
+## [C · Item 1 · main · iter 0] → layer-implementer  (#27)
+- **added:** `context_notes:`
+- **verbatim:** context_notes: The untracked files src/main/ipc/probe.ts, src/main/app/probe.ts, src/main/log/probe.ts, src/main/window/probe.ts and src/preload/probe.ts (each `export {};`) are Task 1's neutralised lint probes, left because the run's profile refuses `rm`; per the person's answer devscene/clarifications/main_feat_hardened_window_and_app_protocol/answer_2.md they are never staged or committed, and any temporary probe a later unit writes is likewise overwritten with `export {};` after its result is recorded rather than deleted.
+- **why the agent could not derive it:** the clarification answer `devscene/clarifications/main_feat_hardened_window_and_app_protocol/answer_2.md` and the probe files' origin are outside the implementer's read set (finding file, conventions)
+
+## [C · Item 1 · commit] → committer  (#28)
+- **added:** `context_notes:`
+- **verbatim:** the same `context_notes:` line, byte for byte, as `[A · Task 2 · commit] → committer  (#4)` above
+- **why the agent could not derive it:** the clarification answer `devscene/clarifications/main_feat_hardened_window_and_app_protocol/answer_2.md` and the probe files' origin are outside the committer's read set
+
+## [C · Item 2 · main · iter 0] → layer-implementer  (#29)
+- **added:** `context_notes:`
+- **verbatim:** the same `context_notes:` line, byte for byte, as `[C · Item 1 · main · iter 0] → layer-implementer  (#27)` above
+- **why the agent could not derive it:** the clarification answer `devscene/clarifications/main_feat_hardened_window_and_app_protocol/answer_2.md` and the probe files' origin are outside the implementer's read set (finding file, conventions)
+
+## [C · Item 2 · commit] → committer  (#30)
+- **added:** `context_notes:`
+- **verbatim:** the same `context_notes:` line, byte for byte, as `[A · Task 2 · commit] → committer  (#4)` above
+- **why the agent could not derive it:** the clarification answer `devscene/clarifications/main_feat_hardened_window_and_app_protocol/answer_2.md` and the probe files' origin are outside the committer's read set
+
+## [C · Item 3 · general · iter 0] → layer-implementer  (#31)
+- **added:** `context_notes:`
+- **verbatim:** the same `context_notes:` line, byte for byte, as `[C · Item 1 · main · iter 0] → layer-implementer  (#27)` above
+- **why the agent could not derive it:** the clarification answer `devscene/clarifications/main_feat_hardened_window_and_app_protocol/answer_2.md` and the probe files' origin are outside the implementer's read set (finding file, conventions)
+
+## [C · Item 3 · commit] → committer  (#32)
+- **added:** `context_notes:`
+- **verbatim:** the same `context_notes:` line, byte for byte, as `[A · Task 2 · commit] → committer  (#4)` above
+- **why the agent could not derive it:** the clarification answer `devscene/clarifications/main_feat_hardened_window_and_app_protocol/answer_2.md` and the probe files' origin are outside the committer's read set
