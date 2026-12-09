@@ -50,7 +50,7 @@ if (!app.requestSingleInstanceLock()) {
       app,
       session: session.defaultSession,
       appOrigins: APP_ORIGINS,
-      onDenied: (event, url) => log.warn("denied", { event, url }),
+      onDenied: (event, url) => log.warn("denied", { kind: event, url }),
     });
 
     mainWindow = openMainWindow(log);
