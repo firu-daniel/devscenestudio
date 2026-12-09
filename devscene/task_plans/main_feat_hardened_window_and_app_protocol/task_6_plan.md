@@ -43,3 +43,9 @@ The inline `webPreferences`, the per-window handlers and `loadFile` go.
 - `bash devscene-scripts/typecheck.sh` passes. `main.ts` contains no `new BrowserWindow`, no `loadFile` and no `webPreferences` literal: grep for all three.
 - `registerSchemesAsPrivileged`, `enableSandbox` and `requestSingleInstanceLock` sit at module level, outside the `whenReady` callback. `registerAppProtocol` and `applySessionPolicy` run inside that callback, before `createMainWindow`.
 - The end-to-end proof is Task 8's spec, run by the PR's `e2e-electron` CI job: the app opens on `app://studio/index.html` and reaches the board. The harness gate does not run Playwright.
+
+**Deviations from plan:**
+
+- Work steps 4–6: the `createMainWindow` call and the `render-process-gone` listener sit in one local helper, `openMainWindow(log)`, used at `ready` and by `activate`, so a window recreated on `activate` also logs `render-process-gone` and is held in `mainWindow` for `second-instance`. The helper constructs no window itself (it calls Task 5's `createMainWindow`) and writes no `webPreferences`.
+- Work step 3: the "otherwise wire the rest" branch is an `else` at module level holding `second-instance`, `whenReady` and `window-all-closed`; `registerSchemesAsPrivileged`, `enableSandbox` and `requestSingleInstanceLock` stay at module level outside the `whenReady` callback.
+- Verification bullet 3 (the end-to-end proof through Task 8's spec in the `e2e-electron` CI job): not run, and no phase of this flow runs it; it rests on CI. This unit's evidence is the `bash devscene-scripts/typecheck.sh` run (`PASS: typecheck`, covering `tsc -b`, `eslint . --max-warnings 0` and `prettier --check .`) and a `grep -nE "new BrowserWindow|loadFile|webPreferences" src/main/main.ts` that matched nothing.
