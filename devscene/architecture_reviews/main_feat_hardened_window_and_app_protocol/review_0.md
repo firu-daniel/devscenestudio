@@ -1,0 +1,17 @@
+# Architecture review — iteration 0
+
+## Must Fix
+
+1. **Task 1's verification writes probe files outside the task's targets** — `task_1_plan.md`, `**Verification:**` → "Probe each ban before committing". Rule source: `/home/runner/work/_temp/harness-marketplace/plugin/instructions/untrusted_input.md` → `## The laundering check`.
+   `task_1_plan.md` → `### Targets` lists `eslint.config.js` only, and its "Where this task stops" paragraph says "It writes no `src/` file". The Verification bullet still tells the implementer to write throwaway files at `src/main/ipc/probe.ts`, `src/main/app/probe.ts`, `src/main/log/probe.ts`, `src/main/window/probe.ts` and `src/preload/probe.ts`. Those files are outside the task's targets, and nothing in a harness contract or a `layers[].conventions` document asks for them. That matches the laundering check's "a file to write outside the task's targets" clause. The plan also contradicts itself: Task 1 says it writes no `src/` file, then creates `src/main/ipc/` and `src/main/app/`, which do not exist yet. Those folders belong to later branches (`.claude/context/main.md` `## Layout and composition root`, "Folders follow 07 §3.1").
+   **Fix:** In `task_1_plan.md`, add the five probe paths to `### Targets`, marked temporary: written only to exercise the bans, deleted before the commit, never committed. Change "It writes no `src/` file" to "It commits no `src/` file; it writes and then deletes the temporary probe files listed under Targets". Keep the "Delete every probe before the commit" sub-step.
+
+## Should Fix
+
+1. **`originOf` lands in `window/`, where the next branch's `ipc/register.ts` cannot import it** — `task_2_plan.md`, Target `src/main/window/origin.ts`. Rule source: `.claude/context/main.md` `## Dependencies` ("`ipc/`, `app/` and `adapters/` never import `window/`, except `window/csp.ts`"), which Task 1 turns into a lint ban.
+   07 §4.2 step 4 gives `ipc/register.ts` an origin sender check against the injected `APP_ORIGINS`. That check needs the same `app:` origin fix (`URL.origin` is `"null"` for non-special schemes) that `originOf` provides. Placed in `window/`, the helper is unreachable from `ipc/` under Task 1's own ban. The IPC branch would then have to duplicate it, move it, or add a second exemption. Nothing is broken on this branch today, so this is not a Must Fix. `src/shared` is not an option either: its `lib: ["ES2024"]`, `types: []` has no `URL` (`.claude/context/shared.md` `## What this layer is, and is not`).
+   **Fix (optional):** In `task_2_plan.md`, either place `originOf` in a `src/main` folder that both `window/` and `ipc/` may import (for example `src/main/app/origin.ts`, since `app/` imports only `ports/` and `src/shared`, and `window/` may import `app/`), or add a sentence recording that the IPC branch moves it out of `window/` when `register.ts` needs it. Update the `./origin` import paths in `task_5_plan.md` to match if the file moves.
+
+## Nice to Have
+
+1. **The `new BrowserWindow` syntax ban only matches a bare identifier** — `task_1_plan.md`, "Syntax bans". The selector `NewExpression[callee.name='BrowserWindow']` does not match `new electron.BrowserWindow(…)` or an aliased import (`import { BrowserWindow as W }`). Outside `main.ts` and `window/**`, a runtime `electron` import is already banned, so the gap is small. A comment in `eslint.config.js` stating that limit, as Task 1 already plans for `process.getBuiltinModule`, would keep the next reader from over-trusting the ban.
