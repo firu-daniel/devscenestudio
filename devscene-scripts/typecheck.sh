@@ -54,8 +54,18 @@ fi
 # test runner usually does, a line ending in a sub-command's own flags does not (`ctest` needs
 # `-R <regex>`, `cmake --build` needs `--target <name>`, a `cargo clippy … -- <flags>` line
 # forwards into the compiler's arguments). Read the line below before passing any.
-npm run check "$@"
+# `npm run check` is `tsc -b && eslint …`, so a red `tsc -b` would hide every lint error behind
+# it, as it did through a plan's accepted contract-first red window: an ESLint error rode four
+# commits unseen (renderer_feat_rendering_pipeline_and_e2e). So the two run as separate steps,
+# and ESLint runs even after a failing `tsc -b`. It needs nothing `tsc -b` builds: its typed
+# rules read the sources through `projectService`. CI's `checks` job still runs `npm run check`.
+npm run typecheck
 status=$?
+
+# The caller's arguments go to ESLint, the last command, as they did through `npm run check`.
+npm run lint -- "$@"
+lint_status=$?
+if [ "$status" -eq 0 ]; then status=$lint_status; fi
 
 # Prettier's check runs here too, so this gate covers all three commands CI's `checks` job runs
 # (`.github/workflows/checks.yml`); the harness has no gate of its own for formatting. It runs
