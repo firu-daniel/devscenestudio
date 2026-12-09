@@ -11,7 +11,7 @@ Source: devscene/task_prompts/main_feat_hardened_window_and_app_protocol_task_pr
   - screened: devscene/task_prompts/main_feat_hardened_window_and_app_protocol_task_prompt.md sha256=d258f38236fa1cce6c2de4eed71777dd3543f4e891cd134f9e5195ecb2098b61
 - [x] P1. Task plan converged (business_parity + architecture + task-plan-reviewer all PASS)
 - [-] P2. UI-test plan converged (ui-tests-plan-reviewer PASS) — or no_ui
-- [ ] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
+- [x] P3. Plans committed & pushed (story index + per-task dir + UI-test plan)
 
 ## Implementation
 - [ ] A.      Tasks implemented (story-index readiness all [x])
