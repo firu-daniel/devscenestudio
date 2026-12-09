@@ -82,3 +82,37 @@ jobs:
       # --pass-with-no-tests keeps the job green until the first spec lands.
       - name: Playwright, browser mode
         run: npm run test:e2e -- --pass-with-no-tests
+
+  # The Playwright `electron` project (tests/e2e/electron/) on the unpackaged dist/ build,
+  # headless under Xvfb (07 §4.2 step 11). Added before the Day 2 window branch, which
+  # writes the first specs; --pass-with-no-tests keeps it green until then.
+  e2e-electron:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+      # --ignore-scripts skips electron's postinstall, which downloads the binary.
+      - name: Download the Electron binary
+        run: node node_modules/electron/install.js
+      # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor, so an
+      # unpackaged Electron needs its SUID sandbox helper. The sandbox stays on.
+      - name: Set up the Chromium SUID sandbox
+        run: |
+          sudo chown root:root node_modules/electron/dist/chrome-sandbox
+          sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
+      - name: Install Xvfb
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb
+      - name: Electron build
+        run: npm run build
+      - name: Playwright, Electron
+        run: xvfb-run --auto-servernum npm run test:electron -- --pass-with-no-tests
