@@ -59,3 +59,8 @@
 - `bash devscene-scripts/test.sh src/main/window/__tests__/origin.test.ts` and `bash devscene-scripts/test.sh src/main/window/__tests__/hardening.test.ts` pass.
 - `bash devscene-scripts/typecheck.sh` passes. Neither new module carries a runtime `import … from "electron"`: grep both for `from "electron"` and find only `import type`.
 - `hardening.ts` exports exactly `secureWebPreferences` and `applySessionPolicy`.
+
+**Deviations from plan:**
+
+- `originOf` lowercases the host. The plan said to return `${u.protocol}//${u.host}`, but the first run of `bash devscene-scripts/test.sh src/main/window/__tests__/origin.test.ts` failed the plan's own assertion: `expected 'app://STUDIO' to be 'app://studio'`. Node's WHATWG `URL` keeps the case of a non-special scheme's (opaque) host, while Chromium lowercases the host of a standard scheme such as `app:`. Implemented as `${u.protocol}//${u.host.toLowerCase()}`, with the reason in `origin.ts`'s header comment. The plan's assertion is unchanged and now passes.
+- The plan says only that every denial calls `onDenied(<event name>, <url>)`, and two denials have no URL-bearing navigation event. The window-open denial calls `onDenied("window-open", details.url)`, because `setWindowOpenHandler` is a handler with no event name. The `will-attach-webview` denial reports the webview's `params.src`, or `""` when there is none. `hardening.test.ts` asserts both.
