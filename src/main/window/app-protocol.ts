@@ -17,10 +17,10 @@ import path from "node:path";
 import type { CustomScheme, Protocol } from "electron";
 import { CSP } from "./csp";
 
-export const APP_SCHEME = "app";
-export const APP_HOST = "studio";
-export const APP_ORIGIN = "app://studio";
-export const APP_ENTRY_URL = "app://studio/index.html";
+const APP_SCHEME = "app";
+const APP_HOST = "studio";
+export const APP_ORIGIN = `${APP_SCHEME}://${APP_HOST}`;
+export const APP_ENTRY_URL = `${APP_ORIGIN}/index.html`;
 
 export const APP_SCHEME_PRIVILEGES: CustomScheme = {
   scheme: APP_SCHEME,

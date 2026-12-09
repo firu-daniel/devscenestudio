@@ -42,7 +42,7 @@ Three findings remain, none of them Must Fix. The most important is Finding 1: e
 ## Phase 2 Readiness — Ordered Fix List
 
 1. [x] **Finding 1** — Log the denial kind under a non-reserved key (`{ kind: event, url }`) in `main.ts`'s `onDenied` _(layer: main)_
-2. [ ] **Finding 3** — Un-export `APP_SCHEME` / `APP_HOST` and derive `APP_ORIGIN` / `APP_ENTRY_URL` from them _(layer: main)_
+2. [x] **Finding 3** — Un-export `APP_SCHEME` / `APP_HOST` and derive `APP_ORIGIN` / `APP_ENTRY_URL` from them _(layer: main)_
 3. [ ] **Finding 2** — Widen the `NEW_BROWSER_WINDOW` and `IPC_MAIN` lint selectors to the member-expression form _(layer: general)_
 
 ---
