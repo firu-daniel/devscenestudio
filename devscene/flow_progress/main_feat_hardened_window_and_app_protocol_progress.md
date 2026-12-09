@@ -20,4 +20,4 @@ Source: devscene/task_prompts/main_feat_hardened_window_and_app_protocol_task_pr
 - [x] R3. All fix-plan findings implemented (fix-plan index all [x])
 - [-] R4. QA passed (UI-test index all [x], or only blocked tests left / no_ui / no-op augment)
 - [x] RG. Run gates passed (the Run gates wrapper printed pass: test passed, typecheck passed or not run for <none>)
-- [ ] R5. Post-user-review statistics committed
+- [x] R5. Post-user-review statistics committed
