@@ -77,4 +77,5 @@ export const reconnecting: Scenario = {
   },
   issues: { snapshot: [], events: [] },
   logs: {},
+  issueBodies: {},
 };

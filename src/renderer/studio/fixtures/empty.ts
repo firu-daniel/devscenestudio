@@ -6,4 +6,5 @@ export const empty: Scenario = {
   runs: { snapshot: [], events: [] },
   issues: { snapshot: [], events: [] },
   logs: {},
+  issueBodies: {},
 };

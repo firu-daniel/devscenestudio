@@ -9,6 +9,7 @@ import { busyBoard } from "./busy-board";
 import { empty } from "./empty";
 import { parkedRun } from "./parked-run";
 import { reconnecting } from "./reconnecting";
+import { xssCorpus } from "./xss-corpus";
 
 // Browser-mode scenarios, selected with `?scenario=<name>` and played by the player in
 // `../fixture.ts`. Typed against the contract, so a contract change breaks them at `tsc -b`.
@@ -39,6 +40,9 @@ export interface Scenario {
   readonly issues: LiveTrack<IssuesEvent>;
   // Keyed by run branch: the `log:lines` batches `onLogLines(repo, branch, cb)` plays, the backfill first.
   readonly logs: Readonly<Record<string, readonly Timed<readonly LogLine[]>[]>>;
+  // The Issue markdown bodies `getRunDetail` returns, keyed by Issue number. Requested data, so
+  // never on the pushed `Issue` (07 §3.5). Untrusted text, rendered only by `SafeMarkdown`.
+  readonly issueBodies: Readonly<Record<number, string>>;
 }
 
 export const DEFAULT_SCENARIO = "busyBoard";
@@ -49,4 +53,5 @@ export const scenarios: Readonly<Record<string, Scenario>> = {
   empty,
   parkedRun,
   reconnecting,
+  xssCorpus,
 };

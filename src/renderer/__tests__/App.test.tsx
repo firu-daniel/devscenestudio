@@ -15,6 +15,7 @@ import { installStudio } from "../studio/studio";
 
 const REPO = "owner/repo" as RepoId;
 const SLASHED = "fixture/slashed-branch";
+const ISSUE_BODY = "Fix **the board**";
 
 function run(branch: string): Run {
   return {
@@ -49,7 +50,16 @@ function fakeStudio(): StudioApi {
 
 function detailOf(branch: string): Result<RunDetail, RunDetailError> {
   if (branch === SLASHED) {
-    return ok({ run: run(branch), issue: null });
+    return ok({
+      run: run(branch),
+      issue: {
+        repo: REPO,
+        number: 7,
+        title: "Slashed branch",
+        url: "https://github.invalid/o/r/issues/7",
+        body: ISSUE_BODY,
+      },
+    });
   }
   return err({ code: RunDetailErrorCode.NotFound, message: "No such run" });
 }
@@ -96,6 +106,8 @@ describe("App", () => {
     const detail = await screen.findByTestId("run-detail");
     const branch = within(detail).getByTestId("run-detail-branch");
     expect(branch).toHaveTextContent(SLASHED);
+    const markdown = within(detail).getByTestId("safe-markdown");
+    expect(markdown.querySelector("strong")).toHaveTextContent("the board");
   });
 
   it("subscribes the live topics with the repo passed to App", () => {

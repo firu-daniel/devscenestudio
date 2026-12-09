@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import type { StudioApi } from "../../../../shared/contract/studio-api";
 import { RunDetailErrorCode } from "../../../../shared/domain/enums/runs/run-detail-error-codes";
 import { RunPhase } from "../../../../shared/domain/enums/runs/run-phases";
-import type { Issue } from "../../../../shared/domain/issue";
+import type { IssueDetail } from "../../../../shared/domain/issue";
 import type { RepoId } from "../../../../shared/domain/repo";
 import { err, ok } from "../../../../shared/domain/result";
 import type { Result } from "../../../../shared/domain/result";
@@ -39,11 +39,12 @@ function run(branch: string): Run {
   };
 }
 
-const ISSUE: Issue = {
+const ISSUE: IssueDetail = {
   repo: REPO,
   number: 42,
   title: "Board columns",
   url: "https://github.invalid/o/r/issues/42",
+  body: "**Steps** to [reproduce](https://example.invalid/r)",
 };
 
 // The fake echoes the branch it was asked for, so the rendered branch is the one requested.
@@ -58,7 +59,7 @@ function answering(result: (branch: string) => DetailResult): StudioApi {
   };
 }
 
-function withIssue(issue: Issue | null): StudioApi {
+function withIssue(issue: IssueDetail | null): StudioApi {
   return answering((branch) => ok({ run: run(branch), issue }));
 }
 
@@ -117,6 +118,42 @@ describe("RunDetailScreen", () => {
     expect(await screen.findByTestId("run-detail-error")).toHaveTextContent(
       "No such run.",
     );
+  });
+
+  it("renders the Issue body through SafeMarkdown", async () => {
+    wrap(<RunDetailScreen repo={REPO} branch={BRANCH} />);
+    const section = await screen.findByTestId("run-detail-issue-body");
+    const markdown = within(section).getByTestId("safe-markdown");
+    expect(markdown.querySelector("strong")).toHaveTextContent("Steps");
+    expect(
+      markdown.querySelector('a[href="https://example.invalid/r"]'),
+    ).not.toBeNull();
+  });
+
+  it("renders the empty-body line instead of SafeMarkdown", async () => {
+    installStudio(withIssue({ ...ISSUE, body: "" }));
+    wrap(<RunDetailScreen repo={REPO} branch={BRANCH} />);
+    const section = await screen.findByTestId("run-detail-issue-body");
+    expect(
+      within(section).getByTestId("run-detail-issue-body-empty"),
+    ).toHaveTextContent("No description.");
+    expect(screen.queryByTestId("safe-markdown")).toBeNull();
+  });
+
+  it("renders no Issue body section when the run has no Issue", async () => {
+    installStudio(withIssue(null));
+    wrap(<RunDetailScreen repo={REPO} branch={BRANCH} />);
+    await screen.findByTestId("run-detail");
+    expect(screen.queryByTestId("run-detail-issue-body")).toBeNull();
+  });
+
+  it("renders no img from a hostile body", async () => {
+    installStudio(
+      withIssue({ ...ISSUE, body: "<img src=x onerror=alert(1)>" }),
+    );
+    wrap(<RunDetailScreen repo={REPO} branch={BRANCH} />);
+    const section = await screen.findByTestId("run-detail-issue-body");
+    expect(section.querySelector("img")).toBeNull();
   });
 
   it("does not navigate when an external link is clicked", async () => {

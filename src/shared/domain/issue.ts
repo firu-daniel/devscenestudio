@@ -7,3 +7,11 @@ export interface Issue {
   readonly title: string;
   readonly url: string;
 }
+
+// `body` is the Issue's markdown as `gh` returns it: untrusted and unsanitised,
+// rendered only by the renderer's `SafeMarkdown` (05 §3 "Sanitise at the sink").
+// Requested data: it travels on `getRunDetail`, never on the pushed `Issue`.
+// No body is `""`, never `null`.
+export interface IssueDetail extends Issue {
+  readonly body: string;
+}

@@ -71,4 +71,14 @@ export const parkedRun: Scenario = {
   },
   issues: { snapshot: [needsInputIssue], events: [] },
   logs: {},
+  issueBodies: {
+    [NEEDS_INPUT_ISSUE]: [
+      "Overwriting a plan the user has edited loses their changes, so the run should stop and ask.",
+      "",
+      "- Detect an edited plan before writing",
+      "- Park the run with one open question",
+      "",
+      `See the [discussion](${issueUrl(NEEDS_INPUT_ISSUE)}).`,
+    ].join("\n"),
+  },
 };

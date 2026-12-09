@@ -6,7 +6,9 @@ import { RunPhase } from "../../../shared/domain/enums/runs/run-phases";
 import type { RepoId } from "../../../shared/domain/repo";
 import { createFixtureStudio, FIXTURE_MARKER, FIXTURE_REPO } from "../fixture";
 import { DEFAULT_SCENARIO, scenarios } from "../fixtures";
+import type { Scenario } from "../fixtures";
 import { FIXTURE_REPO as COMMON_FIXTURE_REPO } from "../fixtures/common";
+import { XSS_CORPUS, xssCorpusBranch } from "../fixtures/xss-corpus-rows";
 
 const defaultScenario = scenarios[DEFAULT_SCENARIO]!;
 
@@ -36,7 +38,7 @@ describe("createFixtureStudio", () => {
 
   it("rejects an unknown scenario and lists the known ones", () => {
     expect(() => createFixtureStudio("?scenario=nope")).toThrow(
-      'Unknown scenario "nope". Known scenarios: busyBoard, empty, parkedRun, reconnecting.',
+      'Unknown scenario "nope". Known scenarios: busyBoard, empty, parkedRun, reconnecting, xssCorpus.',
     );
     expect(() => createFixtureStudio("?scenario=nope")).toThrow(
       new RegExp(`^${FIXTURE_MARKER}: Unknown scenario "nope"`),
@@ -265,10 +267,36 @@ describe("createFixtureStudio getRunDetail", () => {
   it("carries the logging run's linked Issue", async () => {
     const run = busyBoard.runs.snapshot.find((r) => r.branch === loggedBranch)!;
     expect(run.issue).not.toBeNull();
-    const result = await detail("", loggedBranch);
-    expect(result.ok && result.value.issue).toEqual(
-      busyBoard.issues.snapshot.find((i) => i.number === run.issue),
+    const snapshotIssue = busyBoard.issues.snapshot.find(
+      (i) => i.number === run.issue,
     );
+    expect(snapshotIssue).toBeDefined();
+    const result = await detail("", loggedBranch);
+    expect(result.ok && result.value.issue).toEqual({
+      ...snapshotIssue,
+      body: busyBoard.issueBodies[run.issue!],
+    });
+  });
+
+  it('answers body "" for an Issue absent from issueBodies', async () => {
+    // Registered through the registry `?scenario=` reads, and removed again.
+    const registry = scenarios as Record<string, Scenario>;
+    registry.noBodies = { ...scenarios.parkedRun!, issueBodies: {} };
+    try {
+      const run = registry.noBodies.runs.snapshot.find(
+        (r) => r.issue !== null,
+      )!;
+      const result = await detail("?scenario=noBodies", run.branch);
+      expect(result.ok && result.value.issue?.number).toBe(run.issue);
+      expect(result.ok && result.value.issue?.body).toBe("");
+    } finally {
+      delete registry.noBodies;
+    }
+  });
+
+  it("answers an xssCorpus run with its row's payload as the Issue body", async () => {
+    const result = await detail("?scenario=xssCorpus", xssCorpusBranch("01"));
+    expect(result.ok && result.value.issue?.body).toBe(XSS_CORPUS[0]!.payload);
   });
 
   it("gives issue null for a run with no Issue", async () => {

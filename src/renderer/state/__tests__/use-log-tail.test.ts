@@ -141,7 +141,34 @@ describe("useLogTail", () => {
     fake.lines([text(1), { seq: 2, skipped: 40 }, text(43)]);
     frame();
     expect(result.current.ring.size).toBe(3);
+    expect(result.current.ring.at(0)).toEqual({
+      seq: 1,
+      spans: [{ text: "line 1", cls: "" }],
+    });
     expect(result.current.ring.at(1)).toEqual({ seq: 2, skipped: 40 });
+    expect(result.current.ring.at(2)).toEqual({
+      seq: 43,
+      spans: [{ text: "line 43", cls: "" }],
+    });
+  });
+
+  it("parses an ANSI line to spans once, at ingest", () => {
+    const { result } = mount();
+    fake.lines([{ seq: 1, text: "\u001b[31mred\u001b[0m" }]);
+    frame();
+    const first = result.current.ring.at(0);
+    expect(first).toEqual({
+      seq: 1,
+      spans: [{ text: "red", cls: "ansi-fg-red" }],
+    });
+
+    fake.lines([text(2)]);
+    frame();
+    const again = result.current.ring.at(0);
+    if (!first || !again || !("spans" in first) || !("spans" in again)) {
+      throw new Error("expected a text line at index 0");
+    }
+    expect(again.spans).toBe(first.spans);
   });
 
   it("unsubscribes the old branch and starts an empty ring on a branch change", () => {
