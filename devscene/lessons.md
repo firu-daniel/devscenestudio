@@ -21,10 +21,16 @@ _The entry below is a worked example, not a lesson from this project — delete 
 ## Code shape
 
 - **Declare each enumeration as an erasable `as const` object with a same-named union type, in its own kebab-case file under `src/shared/domain/enums/<feature>/`, never inline in a model file.** _(taught by: shared_domain_basics_run_issue_phases_columnof)_
+- **Place a new main helper where every importer that 07 §4.2 plans for it can reach it under the 07 §3.2 lint bans, on the branch that introduces it — never in `window/` when `ipc/`, `app/` or `adapters/` will need it.** _(taught by: main_feat_hardened_window_and_app_protocol)_
 
 ## Run scope
 
 - **Plan an edit under `.github/workflows/` as a park point, never as part of a task's commit: `push-branch.sh` refuses to push any commit touching that folder (workflow edits are supervised-only), so an unattended run that commits one fails at its push. The task commits everything else, then the run parks with a clarification question carrying the exact workflow change for the owner to apply and push by hand, and resumes on the answer, checking the pushed change on the branch tip.** _(taught by: renderer_guards_window_studio_lint_ban_no_fixture_code_in_th)_
+
+## Testing
+
+- **In an Electron e2e spec, assert a navigation the main process cancels from main (`app.evaluate` on the `webContents`: the event's `defaultPrevented`, `getURL()`), and make no Playwright `page` call after the attempt: Playwright keeps the cancelled navigation pending and every later page wait times out.** _(taught by: main_feat_hardened_window_and_app_protocol)_
+- **A plan whose change only a Playwright spec can prove names the CI job (or the owner's local command) that proves it, because the harness gate never runs Playwright.** _(taught by: main_feat_hardened_window_and_app_protocol)_
 
 _[Add headings of your own as themes emerge — one per recurring theme — and file each new lesson under the heading it belongs to.]_
 
