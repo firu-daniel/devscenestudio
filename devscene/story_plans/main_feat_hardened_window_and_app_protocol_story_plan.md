@@ -51,7 +51,7 @@ Each entry resolves 1:1 to a self-contained `devscene/task_plans/main_feat_harde
 2. [x] **Task 2** — Add `window/origin.ts` and `window/hardening.ts` (`secureWebPreferences`, `applySessionPolicy`) _(layer: main)_ _(points: 20)_
 3. [x] **Task 3** — Add `window/app-protocol.ts`: the privileged `app` scheme and the `registerSource` route with the `CSP` header _(layer: main)_ _(points: 15)_
 4. [x] **Task 4** — Add the main logger as a plain module in `src/main/log/` _(layer: main)_ _(points: 10)_
-5. [ ] **Task 5** — Add `window/main-window.ts` (`createMainWindow`): secure preferences, `loadURL` of the app entry only _(layer: main)_ _(points: 10)_
+5. [x] **Task 5** — Add `window/main-window.ts` (`createMainWindow`): secure preferences, `loadURL` of the app entry only _(layer: main)_ _(points: 10)_
 6. [ ] **Task 6** — Rewrite `src/main/main.ts` as the hand-wired composition root and drop `loadFile` _(layer: main)_ _(points: 15)_
 7. [ ] **Task 7** — Correct the CSP comment in `src/renderer/index.html` _(layer: renderer)_ _(points: 5)_
 8. [ ] **Task 8** — `_electron` launch helper and the launch / preload-surface / CSP-header spec _(layer: tests)_ _(points: 20)_
