@@ -1,7 +1,7 @@
 // Window hardening, the 05 §4 table. Electron arrives only as types and injected objects, so
 // this module unit-tests without Electron.
 import type { App, Session, WebContents, WebPreferences } from "electron";
-import { originOf } from "./origin";
+import { originOf } from "../app/origin";
 
 export function secureWebPreferences(preloadPath: string): WebPreferences {
   return {

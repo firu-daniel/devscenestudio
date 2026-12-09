@@ -3,7 +3,7 @@
 // every webContents, so a future window cannot forget them: attach none of them here.
 import type { BrowserWindow } from "electron";
 import { secureWebPreferences } from "./hardening";
-import { originOf } from "./origin";
+import { originOf } from "../app/origin";
 
 export function createMainWindow(deps: {
   BrowserWindow: typeof BrowserWindow;

@@ -23,3 +23,5 @@
 - [ ] Do not edit `eslint.config.js`.
 
 The unit's own test file is the moved `src/main/app/__tests__/origin.test.ts`, run through the single-file command. The whole-tree typecheck (`tsc -b && eslint .`) checks that the new import paths resolve and that the moved file passes the `{ipc,app,adapters}` lint block.
+
+- **Deviations from plan:** Plan specified `git mv` for both moves; the implementer contract forbids `git mv` / `git add` / `git rm`, so each new file was written with the file tools (bodies byte-identical apart from the one appended header sentence) and the old path removed with a plain `rm`. The committer stages both halves, so git still detects the rename.
