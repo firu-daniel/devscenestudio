@@ -22,7 +22,8 @@ test.beforeEach(async ({ page, baseURL }) => {
   guard = await installPageGuard(page, baseURL);
 });
 
-test.afterEach(async (_fixtures, testInfo) => {
+// Playwright requires the fixtures argument to be a destructuring pattern, even an empty one.
+test.afterEach(async ({}, testInfo) => {
   const record = await guard.collect();
   await testInfo.attach("page-guard", {
     body: JSON.stringify(record, null, 2),
