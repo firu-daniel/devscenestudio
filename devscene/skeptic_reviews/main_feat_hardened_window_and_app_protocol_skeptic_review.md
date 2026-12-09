@@ -29,7 +29,7 @@
 
 ## Phase 2 Readiness — Ordered Fix List
 
-1. [ ] **Finding 1** — Add the destructured form (`ObjectPattern > Property[key.name='ipcMain']`) to the `IPC_MAIN` lint selector _(layer: general)_
+1. [x] **Finding 1** — Add the destructured form (`ObjectPattern > Property[key.name='ipcMain']`) to the `IPC_MAIN` lint selector _(layer: general)_
 
 ---
 
