@@ -111,7 +111,7 @@ test("hash routing and the lazy run-detail chunk load from app://", async () => 
   expect(pageErrors).toEqual([]);
 });
 
-test("the session policy denies window-open, navigation and permissions", async () => {
+test("the session policy denies window-open and permissions", async () => {
   studio = await launchStudio();
   const { app, page } = studio;
   await expect(page.getByTestId("board")).toBeVisible();
@@ -122,21 +122,46 @@ test("the session policy denies window-open, navigation and permissions", async 
   expect(opened).toBe(true);
   expect(app.windows()).toHaveLength(1);
 
-  const navigations: string[] = [];
-  page.on("framenavigated", (frame) => {
-    if (frame === page.mainFrame()) navigations.push(frame.url());
-  });
-  await page.evaluate(() => {
-    location.href = "https://example.com/";
-  });
-  // A round trip through the page, after which a navigation that had started would be visible.
-  await page.waitForLoadState("domcontentloaded");
-  await expect(page.getByTestId("board")).toBeVisible();
-  expect(page.url()).toMatch(ON_ENTRY);
-  expect(navigations.filter((url) => !ON_ENTRY.test(url))).toEqual([]);
-
   const permission = await page.evaluate(() =>
     Notification.requestPermission(),
   );
   expect(permission).toBe("denied");
+});
+
+test("the session policy denies a navigation away from the app", async () => {
+  studio = await launchStudio();
+  const { app, page } = studio;
+  await expect(page.getByTestId("board")).toBeVisible();
+
+  // Main decides the navigation, so the result is read in main. Playwright records the
+  // renderer's request as a pending navigation that main's cancel never resolves, so no
+  // page call may follow the attempt.
+  const result = await app.evaluate(async ({ BrowserWindow }, target) => {
+    const contents = BrowserWindow.getAllWindows()[0]!.webContents;
+    // Registered after applySessionPolicy's guard (attached at web-contents-created), so
+    // by the time this listener runs the guard has already decided.
+    const decided = new Promise<{ url: string; prevented: boolean }>(
+      (resolve) => {
+        contents.once("will-navigate", (details) =>
+          resolve({ url: details.url, prevented: details.defaultPrevented }),
+        );
+      },
+    );
+    await contents.executeJavaScript(
+      `location.href = ${JSON.stringify(target)}; true`,
+    );
+    const navigation = await decided;
+    return {
+      ...navigation,
+      urlAfter: contents.getURL(),
+      boardPresent: (await contents.executeJavaScript(
+        `document.querySelector('[data-testid="board"]') !== null`,
+      )) as boolean,
+    };
+  }, "https://example.com/");
+
+  expect(result.url).toBe("https://example.com/");
+  expect(result.prevented).toBe(true);
+  expect(result.urlAfter).toMatch(ON_ENTRY);
+  expect(result.boardPresent).toBe(true);
 });

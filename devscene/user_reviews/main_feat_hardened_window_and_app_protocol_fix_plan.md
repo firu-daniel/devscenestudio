@@ -14,7 +14,7 @@
 
 Each entry resolves to a self-contained `devscene/user_reviews/main_feat_hardened_window_and_app_protocol_fix_plan/finding_<K>.md` file via its `**Finding K**` reference. Entries are sorted "lowest blast-radius first" → "wider refactors last".
 
-1. [ ] **Finding 1** — Split the Electron session-policy spec and assert the navigation denial from the main process (`defaultPrevented`, `getURL()`), with no page locator after the attempt. _(layer: tests)_
+1. [x] **Finding 1** — Split the Electron session-policy spec and assert the navigation denial from the main process (`defaultPrevented`, `getURL()`), with no page locator after the attempt. _(layer: tests)_
 2. [ ] **Finding 2** — Move `originOf` and its test from `src/main/window/` to `src/main/app/` and update the `hardening.ts` / `main-window.ts` imports. _(layer: main)_
 
 ---
