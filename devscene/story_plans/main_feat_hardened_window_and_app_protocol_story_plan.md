@@ -47,7 +47,7 @@ The PR CI job that proves them is `e2e-electron` in `.github/workflows/checks.ym
 
 Each entry resolves 1:1 to a self-contained `devscene/task_plans/main_feat_hardened_window_and_app_protocol/task_<K>_plan.md` file. The entries are in ship order. The main lint bans come first, per the task prompt and 07 §4.2 step 1. After them, the layers follow the configured order, with the catch-all `general` layer last.
 
-1. [ ] **Task 1** — Land the main-process lint bans in `eslint.config.js` before the code they police _(layer: general)_ _(points: 15)_
+1. [x] **Task 1** — Land the main-process lint bans in `eslint.config.js` before the code they police _(layer: general)_ _(points: 15)_
 2. [ ] **Task 2** — Add `window/origin.ts` and `window/hardening.ts` (`secureWebPreferences`, `applySessionPolicy`) _(layer: main)_ _(points: 20)_
 3. [ ] **Task 3** — Add `window/app-protocol.ts`: the privileged `app` scheme and the `registerSource` route with the `CSP` header _(layer: main)_ _(points: 15)_
 4. [ ] **Task 4** — Add the main logger as a plain module in `src/main/log/` _(layer: main)_ _(points: 10)_

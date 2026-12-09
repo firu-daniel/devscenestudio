@@ -59,3 +59,17 @@ The bans for folders that do not exist yet land now, so later branches inherit t
   2. Run `bash devscene-scripts/typecheck.sh`, which lints the whole tree.
   3. Confirm each named message.
   4. Delete every probe before the commit, and remove `src/main/ipc/` and `src/main/app/` if the probes created them. No probe file is committed; `git status` shows no `src/` path.
+
+**Probe results** (observed with `bash devscene-scripts/typecheck.sh` with the probes present, before neutralising; ESLint printed each message without its trailing period):
+
+- `src/main/ipc/probe.ts`: `import { app } from "electron"` failed — `@typescript-eslint/no-restricted-imports` "Runtime electron only in src/main/main.ts and src/main/window/; use import type elsewhere"; `import type { App } from "electron"` passed; `../window/hardening` failed — "ipc/, app/ and adapters/ never import window/, except window/csp"; `../window/csp` passed. (`tsc -b` also reported TS2307 for the non-existent `../window/hardening`, as expected.)
+- `src/main/app/probe.ts`: `new BrowserWindow()` failed — `no-restricted-syntax` "new BrowserWindow only in src/main/window/"; `app.setAsDefaultProtocolClient("x")` failed — `no-restricted-properties` "No URL scheme registration (05 §1 item 9)".
+- `src/main/log/probe.ts`: `node:fs/promises` passed; `node:child_process` failed — "child_process only in src/main/adapters/transport/".
+- `src/main/window/probe.ts`: `{ ipcMain } from "electron"` failed — `no-restricted-syntax` "ipcMain only in src/main/ipc/register.ts, and in main.ts, which injects it".
+- `src/preload/probe.ts`: `{ ipcRenderer } from "electron"` failed — "Runtime electron only in src/preload/preload.ts; use import type elsewhere".
+- After the probes were neutralised, `bash devscene-scripts/typecheck.sh` printed `PASS: typecheck` (`tsc -b`, ESLint and `prettier --check .` all clean).
+
+**Deviations from plan:**
+
+- Verification step 4 (delete every probe, remove `src/main/ipc/` and `src/main/app/`) was not carried out: the run's permission profile refuses `rm` (`devscene/clarifications/main_feat_hardened_window_and_app_protocol/question_2.md`). Per the answer to that park (`answer_2.md`, option (c)), each probe was overwritten with `export {};` instead of being deleted. The five probe files and the `src/main/{ipc,app,log}/` directories stay untracked and must never be staged: commit `eslint.config.js` by explicit path and confirm no probe path is staged.
+- `prettier --write` was refused, so `eslint.config.js` was formatted by hand; `prettier --check .` passed.
