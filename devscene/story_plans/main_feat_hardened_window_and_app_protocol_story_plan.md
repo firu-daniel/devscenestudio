@@ -56,4 +56,4 @@ Each entry resolves 1:1 to a self-contained `devscene/task_plans/main_feat_harde
 7. [x] **Task 7** — Correct the CSP comment in `src/renderer/index.html` _(layer: renderer)_ _(points: 5)_
 8. [x] **Task 8** — `_electron` launch helper and the launch / preload-surface / CSP-header spec _(layer: tests)_ _(points: 20)_
 9. [x] **Task 9** — `_electron` traversal spec for `app://studio` _(layer: tests)_ _(points: 15)_
-10. [ ] **Task 10** — Drop the `studio-csp-meta` plugin from `vite.config.ts` and lift the `main.ts` lint exemption _(layer: general)_ _(points: 10)_
+10. [x] **Task 10** — Drop the `studio-csp-meta` plugin from `vite.config.ts` and lift the `main.ts` lint exemption _(layer: general)_ _(points: 10)_

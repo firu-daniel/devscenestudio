@@ -3,22 +3,6 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
 import { CSP } from "./src/main/window/csp.ts";
 
-// Adds the CSP <meta> to built HTML only, until Day 2 serves CSP from app:// and drops the meta.
-// The dev server gets the relaxed policy from studio-csp-dev instead.
-function cspMeta(): Plugin {
-  return {
-    name: "studio-csp-meta",
-    apply: "build",
-    transformIndexHtml: () => [
-      {
-        tag: "meta",
-        attrs: { "http-equiv": "Content-Security-Policy", content: CSP },
-        injectTo: "head-prepend",
-      },
-    ],
-  };
-}
-
 // Derived from CSP directive by directive so it cannot drift from the constant:
 // - script-src 'unsafe-inline': the React Refresh inline preamble;
 // - style-src 'unsafe-inline': the <style> tags CSS HMR injects;
@@ -68,8 +52,8 @@ function cspDevHeader(): Plugin {
 // strictPort stays unset here: the harness passes `--port … --strictPort` itself.
 export default defineConfig(({ mode }) => ({
   root: "src/renderer",
-  base: "./", // loaded from file:// (and app:// from Day 2) in Electron
-  plugins: [react(), tailwindcss(), cspMeta(), cspDevHeader()],
+  base: "./", // loaded from app://studio in Electron
+  plugins: [react(), tailwindcss(), cspDevHeader()],
   // vite preview and app:// serve the unmodified CSP, and every security gate runs on
   // vite preview (05 §5, 07 §2 row 9). Set explicitly: preview.headers defaults to
   // server.headers, so the dev CSP must never go through server.headers.

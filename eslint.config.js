@@ -391,11 +391,9 @@ export default defineConfig([
     rules: { "no-restricted-syntax": ["error", NEW_BROWSER_WINDOW] },
   },
   // main.ts injects ipcMain (07 §3.2 row "…ipcMain only reaches ipc/register.ts…").
-  // Temporary: main.ts still constructs the window until window/main-window.ts lands;
-  // lifted in the same branch (Task 10), which restores ["error", NEW_BROWSER_WINDOW] here.
   {
     files: ["src/main/main.ts"],
-    rules: { "no-restricted-syntax": "off" },
+    rules: { "no-restricted-syntax": ["error", NEW_BROWSER_WINDOW] },
   },
 
   // --- preload -----------------------------------------------------------------------
