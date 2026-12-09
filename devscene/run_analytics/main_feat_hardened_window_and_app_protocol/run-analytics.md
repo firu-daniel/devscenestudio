@@ -4,33 +4,33 @@
 
 | Measure | Value |
 |---|---|
-| Sessions | 2 (0 incomplete) |
-| Span | 1h22m |
-| Wall | 23m 42s |
-| Active | 21m 35s |
+| Sessions | 3 (0 incomplete) |
+| Span | 2h57m |
+| Wall | 1h08m |
+| Active | 1h06m |
 | Host-suspended | 0.0s |
 | Idle | 2m 06s |
-| Cost | $13.98 |
-| Input tokens (uncached) | 442 |
-| Total input tokens (incl. cache) | 22123223 |
-| Output tokens | 158289 |
-| Thinking tokens (main thread) | 7679 |
-| Cache read tokens | 21021898 |
-| Cache write tokens | 1100883 |
-| Cache write tokens, main thread (5m / 1h) | 0 / 368443 |
-| Cache hit ratio | 0.9502 |
-| Requests | 210 |
-| Request latency p50 / p90 / p99 / max | 1.3s / 11.5s / 37.9s / 2m 06s |
+| Cost | $39.93 |
+| Input tokens (uncached) | 1622 |
+| Total input tokens (incl. cache) | 79514444 |
+| Output tokens | 424213 |
+| Thinking tokens (main thread) | 12777 |
+| Cache read tokens | 76694915 |
+| Cache write tokens | 2817907 |
+| Cache write tokens, main thread (5m / 1h) | 0 / 668718 |
+| Cache hit ratio | 0.9645 |
+| Requests | 758 |
+| Request latency p50 / p90 / p99 / max | 1.3s / 6.4s / 36.8s / 2m 06s |
 | Requests over the idle threshold | 1 |
 | API retries | 0 |
-| Permission denials | 18 |
+| Permission denials | 40 |
 | Sub-agents failed / killed | 0 / 0 |
 | Slowest sub-agent | devscene:task-plan-writer — Write task plan — 7m 51s (session 1) |
-| Rate-limit peak | seven_day 0.21 |
+| Rate-limit peak | seven_day 0.22 |
 
 ## Network refusals
 
-2 of 2 sessions scanned.
+3 of 3 sessions scanned.
 
 No refused network call.
 
@@ -43,7 +43,7 @@ Lines in finished Run gates logs that carry a proxy refusal string or a plain co
 - on macOS, Seatbelt's own violation records go to the system log, not to the test output;
 - a test whose name or output quotes one of these strings is listed too.
 
-No Run gates round log was scanned.
+No possible network attempt in 1 round logs.
 
 ## Session 1 — 2026-12-09T14:53:24.088Z → 2026-12-09T15:12:06.506Z
 
@@ -279,3 +279,190 @@ Remainder: tokens the session total holds that neither the orchestrator's reques
 | Turns | 43 |
 | Time to first token | 1.1s |
 | Rate-limit peak | seven_day 0.21 |
+
+## Session 3 — 2026-12-09T17:06:16.874Z → 2026-12-09T17:50:54.851Z
+
+Session id: `f604f735-fb78-46ca-8782-54207b2e8a4c`
+
+### Time
+
+| Wall | duration_ms | duration_api_ms | Host-suspended | Idle | Active | Suspend source |
+|---|---|---|---|---|---|---|
+| 44m 37s | 44m 38s | 36m 38s | 0.0s | 0.0s | 44m 37s | none |
+
+### Idle gaps (over 120 s)
+
+None.
+
+### Request latency
+
+| Context | Requests | p50 | p90 | p99 | Max | Over threshold |
+|---|---|---|---|---|---|---|
+| all | 548 | 1.3s | 5.7s | 19.6s | 42.1s | 0 |
+| devscene:architecture-reviewer | 10 | 2.4s | 5.7s | 9.0s | 9.0s | 0 |
+| devscene:branch-reviewer | 28 | 2.5s | 13.5s | 42.1s | 42.1s | 0 |
+| devscene:committer | 99 | 1.5s | 3.9s | 9.2s | 9.2s | 0 |
+| devscene:layer-implementer | 154 | 1.8s | 8.1s | 25.6s | 26.7s | 0 |
+| devscene:prompt-injection-reviewer | 1 | 1.3s | 1.3s | 1.3s | 1.3s | 0 |
+| devscene:review-plan-reviewer | 33 | 2.3s | 6.8s | 9.0s | 9.0s | 0 |
+| devscene:skeptic-reviewer | 29 | 2.6s | 15.6s | 36.9s | 36.9s | 0 |
+| devscene:statistics-plan-writer | 6 | 1.3s | 16.8s | 16.8s | 16.8s | 0 |
+| orchestrator | 188 | 0.9s | 1.8s | 8.8s | 14.2s | 0 |
+
+### Tool time
+
+| Tool | Context | Calls | Total | Max |
+|---|---|---|---|---|
+| Agent — sub-agent wall time | orchestrator | 39 | 35m 22s | 3m 35s |
+| Bash | devscene:architecture-reviewer | 9 | 1.9s | 0.2s |
+| Bash | devscene:branch-reviewer | 22 | 4.6s | 0.2s |
+| Bash | devscene:committer | 174 | 1m 08s | 3.3s |
+| Bash | devscene:layer-implementer | 120 | 5m 46s | 16.6s |
+| Bash | devscene:review-plan-reviewer | 23 | 5.0s | 0.3s |
+| Bash | devscene:skeptic-reviewer | 24 | 5.0s | 0.2s |
+| Bash | devscene:statistics-plan-writer | 6 | 1.2s | 0.2s |
+| Bash | orchestrator | 141 | 1m 29s | 24.1s |
+| Edit | devscene:committer | 14 | 0.4s | 0.0s |
+| Edit | devscene:layer-implementer | 27 | 0.8s | 0.0s |
+| Edit | orchestrator | 14 | 2.4s | 1.1s |
+| Read | devscene:architecture-reviewer | 10 | 0.1s | 0.0s |
+| Read | devscene:branch-reviewer | 15 | 0.1s | 0.0s |
+| Read | devscene:committer | 13 | 0.1s | 0.0s |
+| Read | devscene:layer-implementer | 64 | 0.8s | 0.0s |
+| Read | devscene:prompt-injection-reviewer | 3 | 0.0s | 0.0s |
+| Read | devscene:review-plan-reviewer | 41 | 0.4s | 0.0s |
+| Read | devscene:skeptic-reviewer | 9 | 0.1s | 0.0s |
+| Read | devscene:statistics-plan-writer | 4 | 0.0s | 0.0s |
+| Read | orchestrator | 20 | 2.7s | 1.7s |
+| Skill | orchestrator | 1 | 0.0s | 0.0s |
+| Write | devscene:branch-reviewer | 5 | 0.1s | 0.0s |
+| Write | devscene:layer-implementer | 34 | 1.0s | 0.0s |
+| Write | devscene:review-plan-reviewer | 1 | 0.0s | 0.0s |
+| Write | devscene:skeptic-reviewer | 2 | 0.0s | 0.0s |
+| Write | devscene:statistics-plan-writer | 1 | 0.0s | 0.0s |
+| Write | orchestrator | 4 | 0.1s | 0.0s |
+
+`Agent` / `Task` rows are sub-agent wall time: how long the orchestrator was blocked on each dispatch, which `### Sub-agents` breaks down per dispatch. They are not time spent in a tool.
+
+#### Slowest calls (sub-agent dispatches excluded)
+
+| Tool | Context | Started | Duration | Result bytes | Error | Permission denied |
+|---|---|---|---|---|---|---|
+| Bash | orchestrator | 2026-12-09T17:48:18.260Z | 24.1s | 4 | false | false |
+| Bash | devscene:layer-implementer | 2026-12-09T17:09:06.962Z | 16.6s | 1997 | true | false |
+| Bash | devscene:layer-implementer | 2026-12-09T17:23:17.822Z | 14.1s | 134 | false | false |
+| Bash | devscene:layer-implementer | 2026-12-09T17:22:58.857Z | 14.1s | 351 | false | false |
+| Bash | devscene:layer-implementer | 2026-12-09T17:19:33.058Z | 14.1s | 257 | false | false |
+| Bash | devscene:layer-implementer | 2026-12-09T17:24:57.804Z | 14.0s | 368 | true | false |
+| Bash | devscene:layer-implementer | 2026-12-09T17:26:33.609Z | 14.0s | 238 | false | false |
+| Bash | devscene:layer-implementer | 2026-12-09T17:16:46.805Z | 14.0s | 238 | false | false |
+| Bash | devscene:layer-implementer | 2026-12-09T17:12:19.286Z | 14.0s | 933 | true | false |
+| Bash | devscene:layer-implementer | 2026-12-09T17:37:17.540Z | 14.0s | 238 | false | false |
+
+#### Polling loops
+
+| Context | Command | Count | Total |
+|---|---|---|---|
+| devscene:committer | bash <repo_root>/devscene-scripts/commit-on-branch.sh --repo <repo_root> devscene/story_plans/main_feat_hardened_window_and_app_protocol_story_plan.md devscene/ | 6 | 1.4s |
+| devscene:committer | bash <repo_root>/devscene-scripts/commit-on-branch.sh --repo <repo_root> devscene/story_plans/main_feat_hardened_window_and_app_protocol_story_plan.md src/main/ | 3 | 0.7s |
+| devscene:committer | bash <repo_root>/devscene-scripts/push-branch.sh <repo_root> | 16 | 36.8s |
+| devscene:committer | git branch --show-current | 16 | 3.1s |
+| devscene:committer | git log -1 --oneline | 15 | 2.9s |
+| devscene:committer | git rev-parse --show-toplevel | 16 | 3.1s |
+| devscene:committer | git status --short | 27 | 5.3s |
+| devscene:committer | git status --short --untracked-files=all src/main/app src/main/ipc | 3 | 0.5s |
+| devscene:committer | git status --short -uall | 3 | 0.6s |
+| devscene:committer | grep -n -i -A40 "commit" <repo_root>/.claude/context/conventions.md \| head -80 | 3 | 0.6s |
+| devscene:committer | printenv DEVSCENE_MAIN_REPO | 16 | 3.0s |
+| devscene:layer-implementer | bash devscene-scripts/test.sh src/main/window/__tests__/origin.test.ts | 3 | 3.1s |
+| devscene:layer-implementer | bash devscene-scripts/typecheck.sh | 15 | 3m 26s |
+| devscene:layer-implementer | bash devscene-scripts/typecheck.sh 2>&1 \| tail -30 | 4 | 54.3s |
+| devscene:layer-implementer | git rev-parse --show-toplevel | 14 | 2.7s |
+| devscene:review-plan-reviewer | git rev-parse --show-toplevel | 3 | 0.5s |
+| orchestrator | bash <repo_root>/devscene-scripts/commit-on-branch.sh --repo <repo_root> devscene/dispatch_additions/main_feat_hardened_window_and_app_protocol.md -- "chore: Lo | 3 | 0.6s |
+| orchestrator | bash <repo_root>/devscene-scripts/commit-on-branch.sh --repo <repo_root> devscene/flow_progress/main_feat_hardened_window_and_app_protocol_progress.md -- "chore | 9 | 1.9s |
+| orchestrator | bash <repo_root>/devscene-scripts/push-branch.sh <repo_root> | 15 | 30.8s |
+| orchestrator | ls devscene/STOP devscene/PAUSE 2>/dev/null; cat devscene/.dispatch_counter | 32 | 8.4s |
+
+### Sub-agents
+
+| Type | Description | Duration | Requests | Output tokens | Input tokens (uncached) | Total input tokens (incl. cache) | Cache read tokens | Cache write tokens | Wall share |
+|---|---|---|---|---|---|---|---|---|---|
+| devscene:prompt-injection-reviewer | Screen answer_2 for injection | 4.4s | 1 | 423 | 4 | 26450 | 10072 | 16374 | 0.0017 |
+| devscene:layer-implementer | Implement Task 1 (general) | 2m 49s | 20 | 17032 | 42 | 1283240 | 1207800 | 75398 | 0.0635 |
+| devscene:committer | Commit Task 1 | 23.1s | 7 | 2280 | 16 | 207024 | 176913 | 30095 | 0.0086 |
+| devscene:layer-implementer | Implement Task 2 (main) | 2m 34s | 18 | 15878 | 38 | 982584 | 928508 | 54038 | 0.0577 |
+| devscene:committer | Commit Task 2 | 21.4s | 6 | 2276 | 14 | 180963 | 165112 | 15837 | 0.008 |
+| devscene:layer-implementer | Implement Task 3 (main) | 1m 03s | 12 | 6051 | 26 | 570247 | 529393 | 40828 | 0.0238 |
+| devscene:committer | Commit Task 3 | 26.0s | 7 | 2749 | 16 | 220147 | 202418 | 17713 | 0.0097 |
+| devscene:layer-implementer | Implement Task 4 (main) | 1m 03s | 9 | 5763 | 20 | 390469 | 358873 | 31576 | 0.0237 |
+| devscene:committer | Commit Task 4 | 25.3s | 7 | 2688 | 16 | 200721 | 185693 | 15012 | 0.0095 |
+| devscene:layer-implementer | Implement Task 5 (main) | 49.9s | 9 | 4375 | 20 | 372607 | 344504 | 28083 | 0.0186 |
+| devscene:committer | Commit Task 5 | 21.9s | 7 | 2243 | 16 | 199686 | 185198 | 14472 | 0.0082 |
+| devscene:layer-implementer | Implement Task 6 (main) | 1m 12s | 10 | 5317 | 22 | 402421 | 374077 | 28322 | 0.0269 |
+| devscene:committer | Commit Task 6 | 24.2s | 5 | 2691 | 12 | 153086 | 137848 | 15226 | 0.0091 |
+| devscene:layer-implementer | Implement Task 7 (renderer) | 34.0s | 8 | 2378 | 18 | 272933 | 254443 | 18472 | 0.0127 |
+| devscene:committer | Commit Task 7 | 18.8s | 7 | 1899 | 16 | 205295 | 190013 | 15266 | 0.0071 |
+| devscene:layer-implementer | Implement Task 8 (tests) | 1m 41s | 10 | 9000 | 22 | 426479 | 394819 | 31638 | 0.0379 |
+| devscene:committer | Commit Task 8 | 24.7s | 5 | 2562 | 12 | 166048 | 147339 | 18697 | 0.0092 |
+| devscene:layer-implementer | Implement Task 9 (tests) | 2m 34s | 14 | 11251 | 30 | 606129 | 569172 | 36927 | 0.0575 |
+| devscene:committer | Commit Task 9 | 21.3s | 7 | 2149 | 16 | 206142 | 190618 | 15508 | 0.008 |
+| devscene:layer-implementer | Implement Task 10 (general) | 54.3s | 7 | 4780 | 16 | 374936 | 333227 | 41693 | 0.0203 |
+| devscene:committer | Commit Task 10 | 25.0s | 8 | 2566 | 18 | 222166 | 208064 | 14084 | 0.0093 |
+| devscene:architecture-reviewer | Architecture review of branch | 41.3s | 10 | 4572 | 22 | 936576 | 819095 | 117459 | 0.0155 |
+| devscene:branch-reviewer | End-of-branch code review | 3m 09s | 24 | 21305 | 54 | 2384367 | 2261279 | 123034 | 0.0707 |
+| devscene:review-plan-reviewer | Meta-review code review | 1m 02s | 14 | 6562 | 30 | 824122 | 752564 | 71528 | 0.0233 |
+| devscene:branch-reviewer | Adjust code review per meta | 24.1s | 4 | 3201 | 10 | 130723 | 116413 | 14300 | 0.009 |
+| devscene:review-plan-reviewer | Meta-review code review again | 46.3s | 13 | 5108 | 28 | 790614 | 726303 | 64283 | 0.0173 |
+| devscene:committer | Commit code review file | 14.2s | 4 | 1409 | 10 | 127208 | 99985 | 27213 | 0.0053 |
+| devscene:layer-implementer | Fix code-review Finding 1 | 33.5s | 8 | 2122 | 18 | 269496 | 236647 | 32831 | 0.0125 |
+| devscene:committer | Commit code-review Finding 1 | 20.1s | 6 | 2057 | 14 | 186633 | 169905 | 16714 | 0.0075 |
+| devscene:layer-implementer | Fix code-review Finding 3 | 33.2s | 7 | 2217 | 16 | 243922 | 224502 | 19404 | 0.0124 |
+| devscene:committer | Commit code-review Finding 3 | 27.5s | 7 | 2962 | 16 | 207963 | 191266 | 16681 | 0.0103 |
+| devscene:layer-implementer | Fix code-review Finding 2 | 1m 07s | 12 | 4644 | 26 | 717788 | 665317 | 52445 | 0.0254 |
+| devscene:committer | Commit code-review Finding 2 | 25.1s | 6 | 2575 | 14 | 187637 | 170713 | 16910 | 0.0094 |
+| devscene:skeptic-reviewer | Adversarial skeptic review | 3m 35s | 29 | 24039 | 60 | 2297566 | 2189346 | 108160 | 0.0807 |
+| devscene:review-plan-reviewer | Meta-review skeptic review | 29.4s | 6 | 3321 | 14 | 284412 | 224148 | 60250 | 0.011 |
+| devscene:committer | Commit skeptic review file | 19.6s | 5 | 1858 | 12 | 136465 | 125553 | 10900 | 0.0074 |
+| devscene:layer-implementer | Fix skeptic Finding 1 | 1m 01s | 10 | 3776 | 22 | 422418 | 378668 | 43728 | 0.0228 |
+| devscene:committer | Commit skeptic Finding 1 | 26.9s | 5 | 2938 | 12 | 145015 | 131542 | 13461 | 0.0101 |
+| devscene:statistics-plan-writer | Write branch statistics | 29.8s | 6 | 3972 | 14 | 206052 | 173849 | 32189 | 0.0111 |
+
+### Cost and tokens
+
+| Measure | Value |
+|---|---|
+| Cost | $25.94 |
+| Cost — claude-opus-5-5 | $25.94 |
+| Input tokens (uncached) | 1180 |
+| Total input tokens (incl. cache) | 57391221 |
+| Output tokens | 265924 |
+| Thinking tokens (main thread) | 5098 |
+| Cache read tokens | 55673017 |
+| Cache write tokens | 1717024 |
+| Cache write tokens, main thread (5m / 1h) | 0 / 300275 |
+| Cache hit ratio | 0.9701 |
+| Token source | result.modelUsage |
+
+#### Token attribution
+
+| Context | Input tokens (uncached) | Total input tokens (incl. cache) | Output tokens | Cache read tokens | Cache write tokens |
+|---|---|---|---|---|---|
+| orchestrator | 378 | 39222471 | 4719 | 38921818 | 300275 |
+| sub-agents | 802 | 18168750 | 204989 | 16751199 | 1416749 |
+| remainder | 0 | 0 | 56216 | 0 | 0 |
+
+Remainder: tokens the session total holds that neither the orchestrator's requests nor the dispatches' transcripts account for.
+
+### Reliability
+
+| Measure | Value |
+|---|---|
+| API retries | 0 |
+| Permission denials | 22 |
+| Sub-agents spawned / failed / killed | 39 / 0 / 0 |
+| terminal_reason | completed |
+| stop_reason | end_turn |
+| Turns | 221 |
+| Time to first token | 0.8s |
+| Rate-limit peak | seven_day 0.22 |
