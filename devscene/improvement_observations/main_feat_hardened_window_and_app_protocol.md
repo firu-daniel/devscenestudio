@@ -35,3 +35,20 @@
 - **category:** agent-contract
 - **evidence:** implementer return for `[A · Item 2 · main · iter 0] → layer-implementer  (#4)`: "the plan said to use `git mv`, which my instructions don't allow. I wrote the new files and used a plain `rm` instead, and recorded this in the detail file" (`devscene/user_reviews/main_feat_hardened_window_and_app_protocol_fix_plan/finding_2.md`, `**Deviations from plan:**`).
 - **cost this run:** one recorded plan deviation; no rework.
+
+# User-review fix round 2 — navigation-denial spec waits on `will-frame-navigate`
+
+## The Must Fix Playwright spec fix again ships unexecuted: no in-flow gate runs Electron Playwright specs
+- **category:** tooling-gap
+- **evidence:** implementer return for `[A · Item 1 · tests · iter 0] → layer-implementer  (#1)`: "Test files this unit edited: only the Playwright spec. The harness does not run Playwright specs, so I skipped it." The edited file is `tests/e2e/electron/launch.spec.ts` (commit b546139). Phase G round 1 (`review_2_round_1`) printed `pass` without executing it. Round 2's review exists because round 1's spec fix, shipped the same way, failed when run outside the flow.
+- **cost this run:** the round's only Must Fix lands verified by typecheck alone; proof is deferred to the PR's `e2e-electron` CI job or a local `npm run build && npm run test:electron`.
+
+## The per-unit layer reviewer was again refused the type-check / lint commands
+- **category:** tooling-gap
+- **evidence:** layer-reviewer return for `[A · Item 1 · tests · iter 0] → layer-reviewer  (#2)`: "I could not run the gate myself: `tsc -b`, eslint and prettier were refused. The pass rests on reading `electron.d.ts` for the types and on the implementer's recorded typecheck pass."
+- **cost this run:** Item 1's review verdict rests on reading files; the implementer's own `bash devscene-scripts/typecheck.sh` run (#1) is the only executed check for that unit before Phase G.
+
+## Zero-yield: the per-unit layer reviewer passed every unit with no findings
+- **category:** optimization
+- **evidence:** `layer-reviewer` ran on 1 of 1 Phase A unit (`[A · Item 1 · tests · iter 0] → layer-reviewer  (#2)`), returned `verdict: PASS`, and wrote no findings file (`devscene/user_review_fix_plan_point_reviews/main_feat_hardened_window_and_app_protocol_fix_plan/item_1/` does not exist).
+- **cost this run:** 1 dispatch with no change to the unit.
