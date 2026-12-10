@@ -1,8 +1,18 @@
 import { describe, expect, it, vi } from "vitest";
 import type { StudioApi } from "../../../shared/contract/studio-api";
+import { RunDetailErrorCode } from "../../../shared/domain/enums/runs/run-detail-error-codes";
+import { err } from "../../../shared/domain/result";
 
 const fake = (electron: string): StudioApi => ({
   versions: { electron, chrome: "c", node: "n" },
+  onRunsUpdated: () => () => {},
+  onIssuesUpdated: () => () => {},
+  onLogLines: () => () => {},
+  setVisible: () => {},
+  getRunDetail: () =>
+    Promise.resolve(
+      err({ code: RunDetailErrorCode.NotFound, message: "fake" }),
+    ),
 });
 
 // A fresh module per test: the installed adapter is module state.

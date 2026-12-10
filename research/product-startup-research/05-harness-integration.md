@@ -182,6 +182,8 @@ On error: `"ok": false, "error": {"code": "not_adopted|refused|usage|internal", 
 
 **Status → board column (normative, owned by the harness, not the app):**
 
+> **Note (2026-12-04):** superseded on ownership. The claim in this heading that the mapping is "owned by the harness, not the app", and the sentence after the table that the contract documents it "so the app never has to know harness semantics", are superseded by [`07-recommendation.md` §2 row 26](../architecture-research/07-recommendation.md#2-resolved-disagreements) (owner decision, Issue #28): board columns and card placement are Studio's, roles are GitHub's, and the harness owns the status enum and what each status means. The table below stays as the harness's status vocabulary plus Studio's current default placement (`columnOf` in `src/shared/domain/run.ts`).
+
 | Board column | Statuses |
 |---|---|
 | To Do | `queued` |

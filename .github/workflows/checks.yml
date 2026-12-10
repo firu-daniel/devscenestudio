@@ -1,9 +1,19 @@
 # Type check, lint, unit/component tests and formatting on every PR (07 §4.1 step 11,
 # `checks` job). The same `npm run check` / `vitest run` lines are the harness gate commands.
+# The job also builds both renderer modes and runs the fixture-marker check: no fixture
+# code in the Electron renderer, and the marker present in browser mode as the positive
+# control (07 §2 row 14).
+# The `e2e` job runs the Playwright `browser` project on `vite preview` (07 §4.1 step 11).
+# The harness gate does not run it, so this job is where e2e specs and the XSS corpus run.
 name: Checks
 
 on:
   pull_request:
+    # ready_for_review too: a harness run opens its PR as a draft and marks it
+    # ready with DEVSCENE_GIT_TOKEN, the one event that runs CI on its final
+    # code without an approval click. A draft PR runs no job (the `if:` below):
+    # CI runs once the PR is ready, then on every push while it stays ready.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [dev, main]
   workflow_dispatch:
@@ -17,6 +27,7 @@ concurrency:
 
 jobs:
   checks:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -39,5 +50,69 @@ jobs:
         run: npm run check
       - name: Unit and component tests
         run: npm test
+      - name: Electron build
+        run: npm run build
+      - name: No fixture code in the Electron renderer
+        run: node scripts/check-fixture-marker.mjs dist/renderer
+      - name: Browser-mode build
+        run: npm run build:browser
+      - name: Fixture marker present in browser mode (positive control)
+        run: node scripts/check-fixture-marker.mjs --expect-present dist/browser
       - name: Formatting
         run: npm run format
+
+  e2e:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      # playwright.config.ts builds browser mode and serves it with `vite preview`.
+      # --pass-with-no-tests keeps the job green until the first spec lands.
+      - name: Playwright, browser mode
+        run: npm run test:e2e -- --pass-with-no-tests
+
+  # The Playwright `electron` project (tests/e2e/electron/) on the unpackaged dist/ build,
+  # headless under Xvfb (07 §4.2 step 11). Added before the Day 2 window branch, which
+  # writes the first specs; --pass-with-no-tests keeps it green until then.
+  e2e-electron:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+      # --ignore-scripts skips electron's postinstall, which downloads the binary.
+      - name: Download the Electron binary
+        run: node node_modules/electron/install.js
+      # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor, so an
+      # unpackaged Electron needs its SUID sandbox helper. The sandbox stays on.
+      - name: Set up the Chromium SUID sandbox
+        run: |
+          sudo chown root:root node_modules/electron/dist/chrome-sandbox
+          sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
+      - name: Install Xvfb
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb
+      - name: Electron build
+        run: npm run build
+      - name: Playwright, Electron
+        run: xvfb-run --auto-servernum npm run test:electron -- --pass-with-no-tests
