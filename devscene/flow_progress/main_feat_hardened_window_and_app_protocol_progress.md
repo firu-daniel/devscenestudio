@@ -15,7 +15,7 @@ Source: devscene/task_prompts/main_feat_hardened_window_and_app_protocol_task_pr
   - screened: devscene/clarifications/main_feat_hardened_window_and_app_protocol/answered/answer_2.md sha256=ecdb961723f4eebfaf9bc153b5193b275fc7bd0b2d565c979aea2a9b705c7a4c
   - screened: devscene/user_reviews/main_feat_hardened_window_and_app_protocol_review.md sha256=fa22132ac25d3a99c509de93d6f657d3160c2f79dacd71d100317ab8059976f8
   - screened: devscene/user_reviews/main_feat_hardened_window_and_app_protocol_review_2.md sha256=ebd77fb5b60dc4aeec12cc4fe5570ad90da7f31cb49bef5cecd30eb7d9f867a8
-- [ ] R1. Fix plan written & converged (parity + architecture gates PASS)
+- [x] R1. Fix plan written & converged (parity + architecture gates PASS)
 - [ ] R2. Fix plan + source review committed
 ## Fixing
 - [ ] R3. All fix-plan findings implemented (fix-plan index all [x])
