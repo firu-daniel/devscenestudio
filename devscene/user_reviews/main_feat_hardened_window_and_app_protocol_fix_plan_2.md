@@ -14,7 +14,7 @@
 
 Each entry resolves to a self-contained `devscene/user_reviews/main_feat_hardened_window_and_app_protocol_fix_plan_2/finding_<K>.md` file through its `**Finding K**` reference. Entries are sorted from lowest blast radius first to wider refactors last.
 
-1. [ ] **Finding 1** — In the Electron navigation-denial spec, wait on `will-frame-navigate` instead of `will-navigate`, correct the listener comment, and assert `isMainFrame`. _(layer: tests)_
+1. [x] **Finding 1** — In the Electron navigation-denial spec, wait on `will-frame-navigate` instead of `will-navigate`, correct the listener comment, and assert `isMainFrame`. _(layer: tests)_
 
 ---
 

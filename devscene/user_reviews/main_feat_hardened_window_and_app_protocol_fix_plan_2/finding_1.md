@@ -52,3 +52,5 @@ Round 1's plan (`devscene/user_reviews/main_feat_hardened_window_and_app_protoco
 - Any other test in the file.
 
 **What proves this fix.** The unit's typecheck covers the spec's types, because `tests/tsconfig.json` is in `tsc -b`. The harness gate does not run Playwright (`.claude/context/tests.md` `## Done`: "Playwright specs run outside the harness test gate"). Only two runs prove the behaviour: this PR's `e2e-electron` CI job (`.github/workflows/checks.yml`), or the owner's local `npm run build && npm run test:electron`. The unit records that the spec is unproven until one of those runs, and it does not claim a pass.
+
+**Deviations from plan:** None in the code. On evidence: `bash devscene-scripts/typecheck.sh` (`tsc -b`, eslint, prettier --check) ran and passed, which covers the spec's types. The spec's behaviour was not run here, because Playwright is outside the harness test gate. It stays unproven until this PR's `e2e-electron` CI job or the owner's local `npm run build && npm run test:electron` runs it.

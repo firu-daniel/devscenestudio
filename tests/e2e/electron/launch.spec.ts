@@ -138,15 +138,22 @@ test("the session policy denies a navigation away from the app", async () => {
   // page call may follow the attempt.
   const result = await app.evaluate(async ({ BrowserWindow }, target) => {
     const contents = BrowserWindow.getAllWindows()[0]!.webContents;
-    // Registered after applySessionPolicy's guard (attached at web-contents-created), so
-    // by the time this listener runs the guard has already decided.
-    const decided = new Promise<{ url: string; prevented: boolean }>(
-      (resolve) => {
-        contents.once("will-navigate", (details) =>
-          resolve({ url: details.url, prevented: details.defaultPrevented }),
-        );
-      },
-    );
+    // Electron emits will-frame-navigate before will-navigate. applySessionPolicy's guard
+    // (attached at web-contents-created, so before this listener) cancels the navigation
+    // there, and Electron then never emits will-navigate, so this waits on will-frame-navigate.
+    const decided = new Promise<{
+      url: string;
+      prevented: boolean;
+      isMainFrame: boolean;
+    }>((resolve) => {
+      contents.once("will-frame-navigate", (details) =>
+        resolve({
+          url: details.url,
+          prevented: details.defaultPrevented,
+          isMainFrame: details.isMainFrame,
+        }),
+      );
+    });
     await contents.executeJavaScript(
       `location.href = ${JSON.stringify(target)}; true`,
     );
@@ -162,6 +169,7 @@ test("the session policy denies a navigation away from the app", async () => {
 
   expect(result.url).toBe("https://example.com/");
   expect(result.prevented).toBe(true);
+  expect(result.isMainFrame).toBe(true);
   expect(result.urlAfter).toMatch(ON_ENTRY);
   expect(result.boardPresent).toBe(true);
 });
