@@ -16,7 +16,7 @@ Source: devscene/task_prompts/main_feat_hardened_window_and_app_protocol_task_pr
   - screened: devscene/user_reviews/main_feat_hardened_window_and_app_protocol_review.md sha256=fa22132ac25d3a99c509de93d6f657d3160c2f79dacd71d100317ab8059976f8
   - screened: devscene/user_reviews/main_feat_hardened_window_and_app_protocol_review_2.md sha256=ebd77fb5b60dc4aeec12cc4fe5570ad90da7f31cb49bef5cecd30eb7d9f867a8
 - [x] R1. Fix plan written & converged (parity + architecture gates PASS)
-- [ ] R2. Fix plan + source review committed
+- [x] R2. Fix plan + source review committed
 ## Fixing
 - [ ] R3. All fix-plan findings implemented (fix-plan index all [x])
 - [-] R4. QA passed (UI-test index all [x], or only blocked tests left / no_ui / no-op augment)
