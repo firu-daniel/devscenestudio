@@ -31,6 +31,7 @@ _The entry below is a worked example, not a lesson from this project — delete 
 
 - **In an Electron e2e spec, assert a navigation the main process cancels from main (`app.evaluate` on the `webContents`: the event's `defaultPrevented`, `getURL()`), and make no Playwright `page` call after the attempt: Playwright keeps the cancelled navigation pending and every later page wait times out.** _(taught by: main_feat_hardened_window_and_app_protocol)_
 - **A plan whose change only a Playwright spec can prove names the CI job (or the owner's local command) that proves it, because the harness gate never runs Playwright.** _(taught by: main_feat_hardened_window_and_app_protocol)_
+- **To observe an Electron navigation the main process cancels, wait on `will-frame-navigate`, never `will-navigate`: Electron emits `will-frame-navigate` first, and once a guard cancels the navigation there it never emits `will-navigate`.** _(taught by: main_feat_hardened_window_and_app_protocol)_
 
 _[Add headings of your own as themes emerge — one per recurring theme — and file each new lesson under the heading it belongs to.]_
 
